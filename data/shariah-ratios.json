@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T09:20:24.187Z",
+ "generated": "2026-11-30T09:32:05.930Z",
  "method": "Financial screens from SEC XBRL filings under four published methodologies; fund holdings from SEC N-PORT filings; optional 10-K review by Claude.",
  "methods": {
   "aaoifi": {
@@ -3301,7 +3301,7 @@
     "receivables": 3749000000,
     "totalAssets": 94360000000,
     "shares": 469280842,
-    "marketCap": 201584278489.52,
+    "marketCap": 768738890000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
     "price": 429.56,
@@ -3313,8 +3313,8 @@
     "aaoifi": {
      "ratios": {
       "interest": 2.62,
-      "debt": 10.95,
-      "cash": 6.42
+      "debt": 2.87,
+      "cash": 1.68
      },
      "limits": {
       "interest": 5,
@@ -3327,7 +3327,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 201584278489.52,
+     "baseValue": 768738890000,
      "result": "pass"
     },
     "sp": {
@@ -3404,7 +3404,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub price this morning × SEC shares"
+    "current value: Finnhub market capitalization"
    ],
    "heldBy": [],
    "ai": null,
@@ -3416,7 +3416,8 @@
     "interest": "InvestmentIncomeInterestAndDividend"
    },
    "notes": [
-    "Interest income is reported together with dividends or other income, so the interest share may be overstated."
+    "Interest income is reported together with dividends or other income, so the interest share may be overstated.",
+    "The filing's share count gave a market value of 201,584,278,490 dollars, far from Finnhub's figure, so Finnhub's is used."
    ],
    "history": [
     {
@@ -3457,7 +3458,7 @@
     "receivables": 5258000000,
     "totalAssets": 58149000000,
     "shares": 122530193,
-    "marketCap": 81722737523.28,
+    "marketCap": 581039592194.031,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
     "price": 666.96,
@@ -3469,8 +3470,8 @@
     "aaoifi": {
      "ratios": {
       "interest": 0.15,
-      "debt": 29.29,
-      "cash": 12.42
+      "debt": 4.12,
+      "cash": 1.75
      },
      "limits": {
       "interest": 5,
@@ -3483,7 +3484,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 81722737523.28,
+     "baseValue": 581039592194.031,
      "result": "pass"
     },
     "sp": {
@@ -3560,7 +3561,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub price this morning × SEC shares"
+    "current value: Finnhub market capitalization"
    ],
    "heldBy": [],
    "ai": null,
@@ -3571,7 +3572,9 @@
     "revenue": "Revenues",
     "interest": "InvestmentIncomeInterest"
    },
-   "notes": [],
+   "notes": [
+    "The filing's share count gave a market value of 81,722,737,523 dollars, far from Finnhub's figure, so Finnhub's is used."
+   ],
    "history": [
     {
      "asOf": "2026-06-30",
@@ -4978,7 +4981,7 @@
     "receivables": null,
     "totalAssets": 1303907000000,
     "shares": 941481,
-    "marketCap": 546802749.99,
+    "marketCap": 1235074750534.3977,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
     "price": 580.79,
@@ -4991,7 +4994,7 @@
      "ratios": {
       "interest": null,
       "debt": null,
-      "cash": 7618.47
+      "cash": 3.37
      },
      "limits": {
       "interest": 5,
@@ -5001,11 +5004,11 @@
      "pass": {
       "interest": null,
       "debt": null,
-      "cash": false
+      "cash": true
      },
      "base": "marketCap",
-     "baseValue": 546802749.99,
-     "result": "fail"
+     "baseValue": 1235074750534.3977,
+     "result": "incomplete"
     },
     "sp": {
      "ratios": {
@@ -5084,7 +5087,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub price this morning × SEC shares"
+    "current value: Finnhub market capitalization"
    ],
    "heldBy": [],
    "ai": null,
@@ -5095,7 +5098,9 @@
     "revenue": "Revenues",
     "interest": null
    },
-   "notes": [],
+   "notes": [
+    "The filing's share count gave a market value of 546,802,750 dollars, far from Finnhub's figure, so Finnhub's is used."
+   ],
    "history": [
     {
      "asOf": "2026-06-30",
@@ -5111,7 +5116,7 @@
      "asOf": "2026-09-30",
      "checked": "2026-11-30",
      "results": {
-      "aaoifi": "fail",
+      "aaoifi": "incomplete",
       "sp": "incomplete",
       "djim": "incomplete",
       "msci": "incomplete"
@@ -5291,7 +5296,7 @@
     "receivables": 1653000000,
     "totalAssets": 10791000000,
     "shares": 1069,
-    "marketCap": 34635.6,
+    "marketCap": 16017620000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
     "price": 32.4,
@@ -5303,8 +5308,8 @@
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 13581401.79,
-      "cash": 1700562.43
+      "debt": 29.37,
+      "cash": 3.68
      },
      "limits": {
       "interest": 5,
@@ -5313,12 +5318,12 @@
      },
      "pass": {
       "interest": null,
-      "debt": false,
-      "cash": false
+      "debt": true,
+      "cash": true
      },
      "base": "marketCap",
-     "baseValue": 34635.6,
-     "result": "fail"
+     "baseValue": 16017620000,
+     "result": "incomplete"
     },
     "sp": {
      "ratios": {
@@ -5395,7 +5400,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub price this morning × SEC shares"
+    "current value: Finnhub market capitalization"
    ],
    "heldBy": [],
    "ai": null,
@@ -5406,7 +5411,9 @@
     "revenue": "Revenues",
     "interest": null
    },
-   "notes": [],
+   "notes": [
+    "The filing's share count gave a market value of 34,636 dollars, far from Finnhub's figure, so Finnhub's is used."
+   ],
    "history": [
     {
      "asOf": "2026-06-30",
@@ -5422,7 +5429,7 @@
      "asOf": "2026-09-30",
      "checked": "2026-11-30",
      "results": {
-      "aaoifi": "fail",
+      "aaoifi": "incomplete",
       "sp": "incomplete",
       "djim": "incomplete",
       "msci": "fail"
@@ -6160,7 +6167,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub market capitalization"
    ],
    "heldBy": [],
    "ai": null,
@@ -6304,7 +6311,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub market capitalization"
    ],
    "heldBy": [],
    "ai": null,
@@ -7399,14 +7406,14 @@
   "DEO": "No balance sheet in SEC data"
  },
  "quality": {
-  "checkedAt": "2026-11-30T09:20:24.188Z",
-  "checkedAtNewYork": "Nov 30, 2026, 4:20 AM",
+  "checkedAt": "2026-11-30T09:32:05.931Z",
+  "checkedAtNewYork": "Nov 30, 2026, 4:32 AM",
   "universe": 56,
-  "verified": 42,
-  "coveragePct": 75,
+  "verified": 40,
+  "coveragePct": 71.4,
   "fundAgreement": {
-   "pct": 92.9,
-   "compared": 42,
+   "pct": 95,
+   "compared": 40,
    "funds": [
     "SPUS",
     "HLAL"
@@ -7421,14 +7428,6 @@
      "reason": "HLAL holds it, but our screen says not halal."
     },
     {
-     "symbol": "HD",
-     "ours": "not halal",
-     "funds": [
-      "SPUS"
-     ],
-     "reason": "SPUS holds it, but our screen says not halal."
-    },
-    {
      "symbol": "GOOGL",
      "ours": "not halal",
      "funds": [
@@ -7440,8 +7439,6 @@
    ]
   },
   "flags": [
-   "WMG: aaoifi debt ratio 13581401.79% is out of range.",
-   "WMG: aaoifi cash ratio 1700562.43% is out of range.",
    "48 stocks have no 36-month price history, so the S&P and Dow Jones methods can't be completed for them. Adding a TWELVE_DATA_KEY secret fixes this.",
    "Impermissible revenue (alcohol, music, gambling and so on) is still estimated. Adding an ANTHROPIC_API_KEY secret turns on the annual-report review."
   ]
