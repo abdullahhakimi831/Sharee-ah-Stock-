@@ -131,8 +131,8 @@ const SHARIAH_DB = {
     revenue: [
       { label: "Footwear & apparel", pct: 98.5, ok: true },
       { label: "Interest income", pct: 1.5, ok: false } ] },
-  HD: { name: "Home Depot", sector: "Retail", status: "doubtful", price: 390,
-    reason: "Permissible business, but debt ratio is near or above the 33% screen.",
+  HD: { name: "Home Depot", sector: "Retail", status: "halal", price: 390,
+    reason: "Home improvement retail. Its debt is measured from its filings each morning.",
     revenue: [
       { label: "Home improvement retail", pct: 99.5, ok: true },
       { label: "Interest income", pct: 0.5, ok: false } ] },

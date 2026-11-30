@@ -240,7 +240,7 @@ function sharesAt(hist, date) {
   return v;
 }
 async function marketValues(sym, f) {
-  const out = { marketCap: null, avg24: null, avg36: null, price: null, prevClose: null, priceAt: null, sources: [] };
+  const out = { marketCap: null, avg24: null, avg36: null, price: null, prevClose: null, priceAt: null, sources: [], notes: [] };
   if (FINNHUB_KEY) {
     try {
       await sleep(1100);
@@ -249,10 +249,14 @@ async function marketValues(sym, f) {
         out.price = q.c; out.prevClose = q.pc || null; out.priceAt = q.t ? new Date(q.t * 1000).toISOString() : new Date().toISOString();
         if (f.shares) { out.marketCap = q.c * f.shares; out.sources.push("current value: Finnhub price this morning × SEC shares"); }
       }
-      if (!out.marketCap) {
-        await sleep(1100);
-        const p = await getJSON(`https://finnhub.io/api/v1/stock/profile2?symbol=${encodeURIComponent(sym)}&token=${FINNHUB_KEY}`);
-        if (p?.marketCapitalization) { out.marketCap = p.marketCapitalization * 1e6; out.sources.push("current value: Finnhub"); }
+      // Cross-check: some filings list the shares of only one share class, which makes the
+      // market value far too small. Finnhub's own figure covers every class.
+      await sleep(1100);
+      const p = await getJSON(`https://finnhub.io/api/v1/stock/profile2?symbol=${encodeURIComponent(sym)}&token=${FINNHUB_KEY}`);
+      const fh = p?.marketCapitalization ? p.marketCapitalization * 1e6 : null;
+      if (fh && (!out.marketCap || out.marketCap / fh < 0.5 || out.marketCap / fh > 2)) {
+        if (out.marketCap) out.notes = [`The filing's share count gave a market value of ${Math.round(out.marketCap).toLocaleString("en-US")} dollars, far from Finnhub's figure, so Finnhub's is used.`];
+        out.marketCap = fh; out.sources = ["current value: Finnhub market capitalization"];
       }
     } catch {}
   }
@@ -516,7 +520,7 @@ async function main() {
         heldBy: fundList,
         ai,
         tags: f.tags,
-        notes: f.notes,
+        notes: [...f.notes, ...(mv.notes || [])],
       };
       const hist = (previous[sym]?.history || []).filter(h => h.asOf !== f.asOf);
       hist.push({ asOf: f.asOf, checked: new Date().toISOString().slice(0, 10), results: Object.fromEntries(Object.entries(methods).map(([k, m]) => [k, m.result])) });
