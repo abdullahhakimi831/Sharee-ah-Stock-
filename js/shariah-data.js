@@ -380,5 +380,5 @@ function screenStock(symbol, name, industry) {
 
 function impermissiblePct(record) {
   if (!record || !record.revenue) return null;
-  return record.revenue.filter(r => !r.ok).reduce((s, r) => s + r.pct, 0);
+  return Math.min(100, record.revenue.filter(r => !r.ok).reduce((s, r) => s + r.pct, 0));
 }

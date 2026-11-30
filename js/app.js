@@ -17,7 +17,7 @@
     get ink() { return css("--ink-2"); },
     get muted() { return css("--muted"); },
   };
-  const STATUS_LABEL = { halal: "✓ Halal", doubtful: "! Doubtful", haram: "✕ Not compliant" };
+  const STATUS_LABEL = { halal: "Halal", doubtful: "Doubtful", haram: "Not compliant" };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -123,9 +123,12 @@
     const aiItems = (sec.ai?.items || []).filter(i => i.pct_of_revenue != null && i.pct_of_revenue > 0);
     const otherBad = sec.ai ? aiItems.map(i => ({ label: `${AI_LABEL[i.category] || "Other"} (10-K)`, pct: Math.round(i.pct_of_revenue * 10) / 10, ok: false, ai: true }))
       : base.filter(r => !r.ok && !/interest/i.test(r.label));
-    const bad = [...otherBad];
+    let bad = [...otherBad];
     if (interest != null) bad.push({ label: `Interest income (SEC filing${sec.interestBasis && sec.interestBasis !== "interest" ? ", incl. dividends" : ""})`, pct: Math.round(interest * 10) / 10, ok: false, sec: true });
     else bad.push(...base.filter(r => !r.ok && /interest/i.test(r.label)));
+    // Shares of revenue can't add up to more than 100%: scale the impermissible slices down if they do
+    const rawBad = bad.reduce((t, r) => t + r.pct, 0);
+    if (rawBad > 100) bad = bad.map(r => ({ ...r, pct: Math.round((r.pct / rawBad) * 1000) / 10 }));
     const badTotal = Math.min(100, bad.reduce((t, r) => t + r.pct, 0));
     const good = base.filter(r => r.ok);
     const goodTotal = good.reduce((t, r) => t + r.pct, 0) || 1;
@@ -172,8 +175,24 @@
       const on = p.id === `tab-${btn.dataset.tab}`;
       p.hidden = !on; p.classList.toggle("active", on);
     });
+    $("#pageTitle").textContent = btn.querySelector("span")?.textContent || "";
     try { localStorage.setItem("shariah-tracker-tab", btn.dataset.tab); } catch {}
   }));
+
+  // Top bar: search any stock, and jump to the add form
+  $("#topSearch").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const sym = $("#topSearchInput").value.trim();
+    if (!sym) return;
+    openDetails(sym);
+    $("#topSearchInput").value = "";
+    $("#topSearchInput").blur();
+  });
+  $("#topAdd").addEventListener("click", () => {
+    $('.tab[data-tab="portfolio"]').click();
+    $("#addCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("#fSymbol").focus({ preventScroll: true }), 250);
+  });
   try {
     const t = localStorage.getItem("shariah-tracker-tab");
     if (t) $(`.tab[data-tab="${t}"]`)?.click();
@@ -215,7 +234,7 @@
     $("#kpiInvested").textContent = money(invested);
     $("#kpiValue").textContent = money(value);
     const dayEl = $("#kpiDay");
-    dayEl.textContent = rows.length ? `${money(day, true)} today` : "";
+    dayEl.textContent = rows.length ? money(day, true) : "";
     dayEl.className = `kpi-sub ${trend(day)}`;
     const plEl = $("#kpiPL");
     plEl.textContent = money(pl, true);
@@ -260,7 +279,7 @@
       <li ${s.sym ? `data-sym="${esc(s.sym)}" tabindex="0"` : ""}>
         <span class="swatch" style="background:${s.color}"></span>
         <span class="lg-label">${esc(s.short || s.label)}</span>
-        <span class="pill sm ${s.status}">${STATUS_LABEL[s.status].split(" ")[0]}</span>
+        <span class="dot ${s.status}" title="${STATUS_LABEL[s.status]}"></span>
         <span class="lg-val">${total ? ((s.value / total) * 100).toFixed(1) : 0}%</span>
       </li>`).join("");
     $$("#allocLegend li[data-sym]").forEach(li => li.addEventListener("click", () => openDetails(li.dataset.sym)));
@@ -485,7 +504,7 @@
               <ul class="legend">${segs.map(s => `
                 <li><span class="swatch" style="background:${s.color}"></span>
                 <span class="lg-label">${esc(s.label)}</span>
-                <span class="pill sm ${s.ok ? "halal" : "haram"}">${s.ok ? "✓" : "✕"}</span>
+                <span class="dot ${s.ok ? "halal" : "haram"}" title="${s.ok ? "Permissible" : "Impermissible"}"></span>
                 <span class="lg-val">${s.value}%</span></li>`).join("")}
               </ul>
             </div>
@@ -529,13 +548,13 @@
                 <span class="fin-val ${ok == null ? "muted" : !ok ? "down" : near ? "warn" : "up"}">${v == null ? "missing" : v + "%"} <small>/ ${lim}%</small></span>
                 <span class="fin-bar"><span class="${ok === false ? "bad" : near ? "near" : "ok"}" style="width:${v == null ? 0 : Math.min(100, (v / lim) * 100)}%"></span></span></li>`;
             }).join("")}</ul>
-            <div class="method-row">${Object.entries(sec.methods).map(([k, x]) => `<span class="pill sm ${x.result === "pass" ? "halal" : x.result === "fail" ? "haram" : "doubtful"}">${x.result === "pass" ? "✓" : x.result === "fail" ? "✕" : "?"} ${METHOD_NAMES[k].replace(" (strict)", "")}</span>`).join("")}</div>
+            <div class="method-row">${Object.entries(sec.methods).map(([k, x]) => `<span class="pill sm ${x.result === "pass" ? "halal" : x.result === "fail" ? "haram" : "doubtful"}">${METHOD_NAMES[k].replace(" (strict)", "")}</span>`).join("")}</div>
             ${sec.missing?.length ? `<p class="hint warn">Missing from the filings: ${sec.missing.map(esc).join(", ")}. Treated as unverified, not as zero.</p>` : ""}
             <p class="hint">${esc(sec.form)} for the period ending ${esc(sec.asOf)}, filed ${esc(sec.filed)} ·
               <a href="${esc(sec.filingUrl)}" target="_blank" rel="noopener">View filing</a>${sec.stale ? " · last update failed, showing previous data" : ""}</p>
             ${sec.notes?.length ? `<p class="hint">${sec.notes.map(esc).join(" ")}</p>` : ""}
             <h3 class="mt">Shariah funds</h3>
-            <p class="hint">${sec.heldBy?.length ? `<span class="pill sm halal">✓ Held by ${sec.heldBy.map(esc).join(", ")}</span> ` : '<span class="pill sm doubtful">Not held by SPUS, HLAL or UMMA</span> '}
+            <p class="hint">${sec.heldBy?.length ? `<span class="pill sm halal">Held by ${sec.heldBy.map(esc).join(", ")}</span> ` : '<span class="pill sm doubtful">Not held by SPUS, HLAL or UMMA</span> '}
               ${Object.entries(SEC.funds || {}).map(([f, x]) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(f)}</a> holdings as of ${esc(x.asOf)}`).join(" · ") || "Fund holdings not loaded yet."}</p>
             ${sec.ai ? `
               <h3 class="mt">Annual report review</h3>
@@ -546,7 +565,7 @@
               <p class="hint">Read by Claude from the <a href="${esc(sec.ai.url)}" target="_blank" rel="noopener">10-K</a> on ${esc(sec.ai.reviewed)}. Check the quotes before relying on them.</p>` : ""}`;
           })() : scr.sec?.noFilings ? `
             <h3 class="mt">Shariah funds</h3>
-            <p><span class="pill sm halal">✓ Held by ${scr.sec.heldBy.map(esc).join(", ")}</span></p>
+            <p><span class="pill sm halal">Held by ${scr.sec.heldBy.map(esc).join(", ")}</span></p>
             <p class="hint">This company doesn't file US-format financials, so the ratios can't be calculated here. A professional Shariah board approves every holding of these funds.</p>`
           : `<ul class="thresholds">${SHARIAH_THRESHOLDS.map(t => `<li><span>${esc(t.label)}</span><span class="muted">${esc(t.limit)}</span></li>`).join("")}</ul>
             <p class="hint">${SEC ? (SEC.skipped?.[sym] ? `No SEC data: ${esc(SEC.skipped[sym])}.` : "No SEC data for this stock.") : "Real ratios from SEC filings appear here once the nightly update has run."}</p>`}
@@ -1200,6 +1219,7 @@
 
   // ---------------- Appearance ----------------
   function setSkin(skin) {
+    skin = { onyx: "dark", forest: "light" }[skin] || (["system", "light", "dark"].includes(skin) ? skin : "system");
     document.documentElement.dataset.skin = skin;
     try {
       if (localStorage.getItem("shariah-tracker-skin") !== skin) { localStorage.setItem("shariah-tracker-skin", skin); cloudChanged(); }
@@ -1207,7 +1227,7 @@
     $$("#skinPick button").forEach(b => b.classList.toggle("active", b.dataset.skin === skin));
   }
   $$("#skinPick button").forEach(b => b.addEventListener("click", () => setSkin(b.dataset.skin)));
-  setSkin(document.documentElement.dataset.skin || "onyx");
+  setSkin(document.documentElement.dataset.skin || "system");
 
   // ---------------- Gold & silver ----------------
   const PURITY = {
@@ -1418,8 +1438,8 @@
   var cloud = { ready: false, user: null, ref: null, unsub: null, timer: null, applying: false, status: "off", error: "" };
 
   function readKeys() {
-    try { return { finnhub: localStorage.getItem(KEY_STORE) || "", twelve: localStorage.getItem(TD_KEY_STORE) || "", skin: localStorage.getItem("shariah-tracker-skin") || "onyx" }; }
-    catch { return { finnhub: "", twelve: "", skin: "onyx" }; }
+    try { return { finnhub: localStorage.getItem(KEY_STORE) || "", twelve: localStorage.getItem(TD_KEY_STORE) || "", skin: localStorage.getItem("shariah-tracker-skin") || "system" }; }
+    catch { return { finnhub: "", twelve: "", skin: "system" }; }
   }
   const bundle = () => ({ stateJson: JSON.stringify(state), ...readKeys() });
   const fingerprint = (b) => JSON.stringify([b.stateJson, b.finnhub, b.twelve, b.skin]);

@@ -2,407 +2,443 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sharee'ah Stock Tracker</title>
   <meta name="description" content="Track your investments and income with Shariah compliance screening and live stock prices.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-width='6' transform='rotate(-90 16 16)'><circle cx='16' cy='16' r='12' pathLength='100' stroke='%232d6a4f' stroke-dasharray='68 32'/><circle cx='16' cy='16' r='12' pathLength='100' stroke='%23a67c00' stroke-dasharray='14 86' stroke-dashoffset='-71'/><circle cx='16' cy='16' r='12' pathLength='100' stroke='%238b1a2e' stroke-dasharray='9 91' stroke-dashoffset='-88'/></g></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <script>
-    // Apply the saved look before anything paints (Onyx is the default)
-    try { document.documentElement.dataset.skin = localStorage.getItem("shariah-tracker-skin") || "onyx"; }
-    catch (e) { document.documentElement.dataset.skin = "onyx"; }
+    // Apply the saved theme before anything paints (follows the device by default)
+    try {
+      var t = localStorage.getItem("shariah-tracker-skin");
+      document.documentElement.dataset.skin = t === "onyx" ? "dark" : t === "forest" ? "light" : (t || "system");
+    } catch (e) { document.documentElement.dataset.skin = "system"; }
   </script>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <div>
-        <h1>Sharee'ah Stock Tracker</h1>
-        <p class="tagline">Halal investing, tracked live</p>
-      </div>
-    </div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" class="tab active" data-tab="portfolio" aria-selected="true">Portfolio</button>
-      <button role="tab" class="tab" data-tab="metals" aria-selected="false">Gold &amp; Silver</button>
-      <button role="tab" class="tab" data-tab="income" aria-selected="false">Income &amp; Zakat</button>
-      <button role="tab" class="tab" data-tab="screener" aria-selected="false">Screener</button>
-      <button role="tab" class="tab" data-tab="settings" aria-selected="false">Settings</button>
-    </nav>
-    <div class="feed-status" id="feedStatus"><span class="dot"></span><span class="text">Demo prices</span></div>
-    <button class="account-btn" id="accountBtn" type="button"><span class="acct-dot"></span><span class="acct-text">Log in</span></button>
-  </header>
 
-  <main>
-    <!-- ================= PORTFOLIO ================= -->
-    <section class="panel active" id="tab-portfolio" role="tabpanel">
-      <div class="banner" id="exampleBanner" hidden>
-        <span><strong>Example portfolio.</strong> These holdings are sample data so you can see how everything works.</span>
-        <button class="btn sm" id="clearExamples">Clear examples &amp; start mine</button>
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Sharee'ah</span>
       </div>
-      <div class="kpis">
-        <div class="kpi"><span class="kpi-label">Total invested</span><span class="kpi-value" id="kpiInvested">$0.00</span></div>
-        <div class="kpi"><span class="kpi-label">Current value</span><span class="kpi-value" id="kpiValue">$0.00</span><span class="kpi-sub" id="kpiDay"></span></div>
-        <div class="kpi"><span class="kpi-label">Open profit / loss</span><span class="kpi-value" id="kpiPL">$0.00</span><span class="kpi-sub" id="kpiPLPct"></span></div>
-        <div class="kpi"><span class="kpi-label">Shariah compliant</span><span class="kpi-value" id="kpiHalal">-</span><span class="kpi-sub" id="kpiHalalSub">of portfolio value</span></div>
-      </div>
+      <nav class="nav" role="tablist" aria-label="Sections">
+        <button role="tab" class="tab active" data-tab="portfolio" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/></svg><span>Portfolio</span>
+        </button>
+        <button role="tab" class="tab" data-tab="screener" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Screener</span>
+        </button>
+        <button role="tab" class="tab" data-tab="metals" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l-3-7H7z"/><path d="M8.5 11l2-5h3l2 5"/></svg><span>Gold &amp; Silver</span>
+        </button>
+        <button role="tab" class="tab" data-tab="income" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg><span>Income &amp; Zakat</span>
+        </button>
+        <button role="tab" class="tab" data-tab="settings" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span>
+        </button>
+      </nav>
+      <p class="side-note">Guidance only, not financial or religious advice.</p>
+    </aside>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head">
-            <h2>Portfolio allocation</h2>
-            <div class="seg-toggle" role="group" aria-label="Group allocation by">
-              <button class="active" data-group="holding">By stock</button>
-              <button data-group="status">By compliance</button>
+    <div class="main">
+      <!-- ================= TOP BAR ================= -->
+      <header class="topbar">
+        <h1 id="pageTitle">Portfolio</h1>
+        <form class="search" id="topSearch" role="search" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="topSearchInput" list="tickerList" placeholder="Search a stock, e.g. NVDA" aria-label="Search a stock">
+        </form>
+        <div class="top-right">
+          <div class="feed-status" id="feedStatus" title="Price feed"><span class="dot"></span><span class="text">Demo prices</span></div>
+          <button class="account-btn" id="accountBtn" type="button"><span class="acct-dot"></span><span class="acct-text">Log in</span></button>
+          <button class="btn primary" id="topAdd" type="button">+ Add</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- ================= PORTFOLIO ================= -->
+        <section class="panel active" id="tab-portfolio" role="tabpanel">
+          <div class="banner" id="exampleBanner" hidden>
+            <span><strong>Example portfolio.</strong> These holdings are sample data so you can see how everything works.</span>
+            <button class="btn sm" id="clearExamples">Clear examples &amp; start mine</button>
+          </div>
+
+          <div class="port-grid">
+            <div class="port-main">
+              <!-- Hero: value + growth chart -->
+              <div class="hero" id="perfCard">
+                <div class="hero-head">
+                  <span class="eyebrow">Portfolio value</span>
+                  <span class="kpi-value" id="kpiValue">$0.00</span>
+                  <p class="card-sub" id="perfSummary"></p>
+                </div>
+                <div id="perfChart" class="line-wrap"></div>
+                <div class="hero-foot">
+                  <div class="seg-toggle" id="perfRange" role="group" aria-label="Time range">
+                    <button data-r="1d">1D</button><button data-r="7">1W</button><button data-r="30">1M</button><button data-r="91">3M</button>
+                    <button data-r="182">6M</button><button data-r="365">1Y</button><button class="active" data-r="all">All</button>
+                  </div>
+                  <div class="chips" id="perfPick" role="group" aria-label="Show"></div>
+                </div>
+                <p class="hint" id="perfSource"></p>
+              </div>
+
+              <div class="stat-strip">
+                <div class="stat"><span class="kpi-label">Invested</span><span class="kpi-value" id="kpiInvested">$0.00</span></div>
+                <div class="stat"><span class="kpi-label">Today</span><span class="kpi-sub" id="kpiDay"></span></div>
+                <div class="stat"><span class="kpi-label">Open profit / loss</span><span class="kpi-value" id="kpiPL">$0.00</span><span class="kpi-sub" id="kpiPLPct"></span></div>
+                <div class="stat"><span class="kpi-label">Shariah compliant</span><span class="kpi-value" id="kpiHalal">-</span><span class="kpi-sub" id="kpiHalalSub">of portfolio value</span></div>
+              </div>
+
+            </div>
+
+            <aside class="port-side">
+              <div class="card">
+                <div class="card-head">
+                  <h2>Allocation</h2>
+                  <div class="seg-toggle" role="group" aria-label="Group allocation by">
+                    <button class="active" data-group="holding">Stock</button>
+                    <button data-group="status">Status</button>
+                  </div>
+                </div>
+                <div class="donut-wrap">
+                  <div id="allocChart" class="chart"></div>
+                  <ul id="allocLegend" class="legend"></ul>
+                </div>
+              </div>
+
+              <div class="card" id="addCard">
+                <h2>Add an investment</h2>
+                <form id="addForm" class="form" autocomplete="off">
+                  <label>Stock ticker
+                    <input id="fSymbol" name="symbol" placeholder="e.g. AAPL" required maxlength="12" list="tickerList">
+                    <datalist id="tickerList"></datalist>
+                  </label>
+                  <div id="fPreview" class="preview" hidden></div>
+                  <div class="row">
+                    <label>Amount ($)
+                      <input id="fAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="1000" required>
+                    </label>
+                    <label>Price / share ($)
+                      <input id="fPrice" name="price" type="number" min="0.0001" step="0.0001" placeholder="current">
+                    </label>
+                  </div>
+                  <label>Purchase date
+                    <input id="fDate" name="date" type="date">
+                  </label>
+                  <div id="fWarn" class="warn" hidden></div>
+                  <button type="submit" class="btn primary">Add to portfolio</button>
+                </form>
+              </div>
+            </aside>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Holdings</h2>
+              <div class="head-right">
+                <div class="legend-inline">
+                  <span class="pill halal">Halal</span>
+                  <span class="pill doubtful">Doubtful</span>
+                  <span class="pill haram">Not compliant</span>
+                </div>
+                <button class="btn sm" id="openImport">Import trades</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="holdings">
+                <thead>
+                  <tr>
+                    <th>Stock</th><th>Shariah</th><th class="num">Price</th><th class="num">Today</th>
+                    <th class="num">Shares</th><th class="num">Invested</th><th class="num">Value</th>
+                    <th class="num">Profit / loss</th><th class="num">Weight</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="holdingsBody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="holdingsEmpty">
+              <p>No investments yet. Use <strong>+ Add</strong> or import your trades.</p>
+              <button class="btn" id="loadExamples">Load an example portfolio</button>
             </div>
           </div>
-          <div class="donut-wrap">
-            <div id="allocChart" class="chart"></div>
-            <ul id="allocLegend" class="legend"></ul>
-          </div>
-        </div>
 
-        <div class="card">
-          <h2>Add an investment</h2>
-          <form id="addForm" class="form" autocomplete="off">
-            <label>Stock ticker
-              <input id="fSymbol" name="symbol" placeholder="e.g. AAPL" required maxlength="12" list="tickerList">
-              <datalist id="tickerList"></datalist>
-            </label>
-            <div id="fPreview" class="preview" hidden></div>
-            <div class="row">
-              <label>Amount invested ($)
-                <input id="fAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="1000" required>
-              </label>
-              <label>Buy price per share ($)
-                <input id="fPrice" name="price" type="number" min="0.0001" step="0.0001" placeholder="current price">
-              </label>
+          <div class="card">
+            <div class="card-head"><h2>Return by stock</h2></div>
+            <div id="perfBars" class="bars"></div>
+          </div>
+
+          <div class="card" id="plCard">
+            <div class="card-head">
+              <div>
+                <h2>Profit &amp; loss over time</h2>
+                <p class="card-sub" id="plSummary"></p>
+              </div>
+              <div class="seg-toggle" id="plRange" role="group" aria-label="Time range">
+                <button data-r="1d">1D</button><button data-r="7">1W</button><button data-r="30">1M</button><button data-r="91">3M</button>
+                <button data-r="182">6M</button><button data-r="365">1Y</button><button class="active" data-r="all">All</button>
+              </div>
             </div>
-            <label>Purchase date
-              <input id="fDate" name="date" type="date">
-            </label>
-            <div id="fWarn" class="warn" hidden></div>
-            <button type="submit" class="btn primary">Add to portfolio</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2>Holdings</h2>
-          <button class="btn sm" id="openImport">Import trades (CSV)</button>
-          <div class="legend-inline">
-            <span class="pill halal">✓ Halal</span>
-            <span class="pill doubtful">! Doubtful</span>
-            <span class="pill haram">✕ Not compliant</span>
-          </div>
-        </div>
-        <div class="table-scroll">
-          <table class="holdings">
-            <thead>
-              <tr>
-                <th>Stock</th><th>Shariah</th><th class="num">Live price</th><th class="num">Today</th>
-                <th class="num">Shares</th><th class="num">Invested</th><th class="num">Value</th>
-                <th class="num">Profit / loss</th><th class="num">Weight</th><th></th>
-              </tr>
-            </thead>
-            <tbody id="holdingsBody"></tbody>
-          </table>
-        </div>
-        <div class="empty" id="holdingsEmpty">
-          <p>No investments yet. Add your first one above.</p>
-          <button class="btn" id="loadExamples">Load an example portfolio</button>
-        </div>
-      </div>
-
-      <div class="card" id="perfCard">
-        <div class="card-head">
-          <div>
-            <h2>Growth &amp; loss</h2>
-            <p class="card-sub" id="perfSummary"></p>
-          </div>
-          <div class="seg-toggle" id="perfRange" role="group" aria-label="Time range">
-            <button data-r="1d">1D</button><button data-r="7">1W</button><button data-r="30">1M</button><button data-r="91">3M</button>
-            <button data-r="182">6M</button><button data-r="365">1Y</button><button class="active" data-r="all">All</button>
-          </div>
-        </div>
-        <div class="chips" id="perfPick" role="group" aria-label="Show"></div>
-        <div id="perfChart" class="line-wrap"></div>
-        <p class="hint" id="perfSource"></p>
-        <h3 class="mt">Return by stock</h3>
-        <div id="perfBars" class="bars"></div>
-      </div>
-
-      <div class="card" id="plCard">
-        <div class="card-head">
-          <div>
-            <h2>Profit &amp; loss over time</h2>
-            <p class="card-sub" id="plSummary"></p>
-          </div>
-          <div class="seg-toggle" id="plRange" role="group" aria-label="Time range">
-            <button data-r="1d">1D</button><button data-r="7">1W</button><button data-r="30">1M</button><button data-r="91">3M</button>
-            <button data-r="182">6M</button><button data-r="365">1Y</button><button class="active" data-r="all">All</button>
-          </div>
-        </div>
-        <div class="mini-kpis">
-          <div><span class="kpi-label">Total profit / loss</span><span class="mini-val" id="plTotal">-</span></div>
-          <div><span class="kpi-label">Realized (from sales)</span><span class="mini-val" id="plRealized">-</span></div>
-          <div><span class="kpi-label">Open (still holding)</span><span class="mini-val" id="plOpen">-</span></div>
-          <div><span class="kpi-label">Total sold</span><span class="mini-val" id="plSold">-</span><span class="kpi-sub" id="plSoldSub"></span></div>
-        </div>
-        <div id="plChart" class="line-wrap"></div>
-        <p class="hint">Total profit / loss = money made on stocks you've sold + the gain or loss on what you still hold. Sales use your average cost per share.</p>
-        <h3 class="mt">Sales</h3>
-        <div class="table-scroll">
-          <table class="holdings">
-            <thead><tr><th>Date</th><th>Stock</th><th class="num">Shares</th><th class="num">Sold at</th><th class="num">Proceeds</th><th class="num">Cost</th><th class="num">Profit / loss</th><th></th></tr></thead>
-            <tbody id="salesBody"></tbody>
-          </table>
-        </div>
-        <p class="empty" id="salesEmpty">No sales yet. Use <strong>Sell</strong> on a holding, or import your trades from Robinhood.</p>
-      </div>
-    </section>
-
-    <!-- ================= GOLD & SILVER ================= -->
-    <section class="panel" id="tab-metals" role="tabpanel" hidden>
-      <div class="kpis three">
-        <div class="kpi gold"><span class="kpi-label">Gold 24k</span><span class="kpi-value" id="mGold">-</span><span class="kpi-sub" id="mGoldChg"></span></div>
-        <div class="kpi silver"><span class="kpi-label">Silver 999</span><span class="kpi-value" id="mSilver">-</span><span class="kpi-sub" id="mSilverChg"></span></div>
-        <div class="kpi"><span class="kpi-label">Gold / silver ratio</span><span class="kpi-value" id="mRatio">-</span><span class="kpi-sub">ounces of silver per ounce of gold</span></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div class="seg-toggle" id="mMetal" role="group" aria-label="Metal">
-            <button class="active" data-m="gold">Gold</button><button data-m="silver">Silver</button>
-          </div>
-          <div class="head-right">
-            <div class="seg-toggle" id="mUnit" role="group" aria-label="Unit">
-              <button class="active" data-u="g">Gram</button><button data-u="tola">Tola</button><button data-u="oz">Ounce</button>
+            <div class="mini-kpis">
+              <div><span class="kpi-label">Total</span><span class="mini-val" id="plTotal">-</span></div>
+              <div><span class="kpi-label">Realized</span><span class="mini-val" id="plRealized">-</span></div>
+              <div><span class="kpi-label">Open</span><span class="mini-val" id="plOpen">-</span></div>
+              <div><span class="kpi-label">Total sold</span><span class="mini-val" id="plSold">-</span><span class="kpi-sub" id="plSoldSub"></span></div>
             </div>
-            <div class="seg-toggle" id="mRange" role="group" aria-label="Time range">
-              <button data-r="7">1W</button><button data-r="30">1M</button><button data-r="91">3M</button><button data-r="182">6M</button><button class="active" data-r="365">1Y</button>
+            <div id="plChart" class="line-wrap"></div>
+            <p class="hint">Total = profit on what you've sold + the gain or loss on what you still hold. Sales use your average cost per share.</p>
+            <h3 class="mt">Sales</h3>
+            <div class="table-scroll">
+              <table class="holdings">
+                <thead><tr><th>Date</th><th>Stock</th><th class="num">Shares</th><th class="num">Sold at</th><th class="num">Proceeds</th><th class="num">Cost</th><th class="num">Profit / loss</th><th></th></tr></thead>
+                <tbody id="salesBody"></tbody>
+              </table>
+            </div>
+            <p class="empty" id="salesEmpty">No sales yet. Use <strong>Sell</strong> on a holding, or import your trades.</p>
+          </div>
+        </section>
+
+        <!-- ================= SCREENER ================= -->
+        <section class="panel" id="tab-screener" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Shariah screener</h2>
+                <p class="card-sub">Every stock is checked against its filings and Shariah fund holdings each night.</p>
+              </div>
+              <form id="screenForm" class="form inline screen-search" autocomplete="off">
+                <input id="sSymbol" placeholder="Ticker, e.g. NVDA" list="tickerList" required>
+                <button class="btn primary" type="submit">Check</button>
+              </form>
+            </div>
+            <div class="filters" id="screenFilters" role="group" aria-label="Filter by status">
+              <button class="active" data-f="all">All</button>
+              <button data-f="halal">Halal</button>
+              <button data-f="doubtful">Doubtful</button>
+              <button data-f="haram">Not compliant</button>
+            </div>
+            <div class="screen-grid" id="screenGrid"></div>
+          </div>
+        </section>
+
+        <!-- ================= GOLD & SILVER ================= -->
+        <section class="panel" id="tab-metals" role="tabpanel" hidden>
+          <div class="kpis three">
+            <div class="kpi gold"><span class="kpi-label">Gold 24k</span><span class="kpi-value" id="mGold">-</span><span class="kpi-sub" id="mGoldChg"></span></div>
+            <div class="kpi silver"><span class="kpi-label">Silver 999</span><span class="kpi-value" id="mSilver">-</span><span class="kpi-sub" id="mSilverChg"></span></div>
+            <div class="kpi"><span class="kpi-label">Gold / silver ratio</span><span class="kpi-value" id="mRatio">-</span><span class="kpi-sub">ounces of silver per ounce of gold</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="seg-toggle" id="mMetal" role="group" aria-label="Metal">
+                <button class="active" data-m="gold">Gold</button><button data-m="silver">Silver</button>
+              </div>
+              <div class="head-right">
+                <div class="seg-toggle" id="mUnit" role="group" aria-label="Unit">
+                  <button class="active" data-u="g">Gram</button><button data-u="tola">Tola</button><button data-u="oz">Ounce</button>
+                </div>
+                <div class="seg-toggle" id="mRange" role="group" aria-label="Time range">
+                  <button data-r="7">1W</button><button data-r="30">1M</button><button data-r="91">3M</button><button data-r="182">6M</button><button class="active" data-r="365">1Y</button>
+                </div>
+              </div>
+            </div>
+            <div class="chips" id="mKarats" role="group" aria-label="Purities shown on chart"></div>
+            <div id="mChart" class="line-wrap"></div>
+            <p class="hint" id="mSource"></p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2 id="mTableTitle">Gold price by karat</h2>
+              <div class="table-scroll">
+                <table class="holdings">
+                  <thead><tr><th>Purity</th><th>Hallmark</th><th class="num" id="mUnitHead">Per gram</th><th class="num">Today</th><th class="num">1Y change</th></tr></thead>
+                  <tbody id="mTable"></tbody>
+                </table>
+              </div>
+              <p class="hint">Spot price multiplied by purity. Jewellers add making charges on top.</p>
+            </div>
+            <div class="card">
+              <h2>Nisab today</h2>
+              <div class="nisab">
+                <div><span class="kpi-label">Gold · 85g of 24k</span><span class="big" id="nGold">-</span></div>
+                <div><span class="kpi-label">Silver · 595g</span><span class="big" id="nSilver">-</span></div>
+              </div>
+              <p class="hint">Many scholars use the silver nisab, since it is lower and benefits more people in need. Others use gold.</p>
+              <div class="btn-row">
+                <button class="btn" id="useGoldNisab">Use gold nisab for Zakat</button>
+                <button class="btn" id="useSilverNisab">Use silver nisab for Zakat</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="chips" id="mKarats" role="group" aria-label="Purities shown on chart"></div>
-        <div id="mChart" class="line-wrap"></div>
-        <p class="hint" id="mSource"></p>
-      </div>
+        </section>
 
-      <div class="grid-2">
-        <div class="card">
-          <h2 id="mTableTitle">Gold price by karat</h2>
-          <div class="table-scroll">
-            <table class="holdings">
-              <thead><tr><th>Purity</th><th>Hallmark</th><th class="num" id="mUnitHead">Per gram</th><th class="num">Today</th><th class="num">1Y change</th></tr></thead>
-              <tbody id="mTable"></tbody>
-            </table>
+        <!-- ================= INCOME ================= -->
+        <section class="panel" id="tab-income" role="tabpanel" hidden>
+          <div class="kpis">
+            <div class="kpi"><span class="kpi-label">Total income</span><span class="kpi-value" id="incTotal">$0.00</span></div>
+            <div class="kpi"><span class="kpi-label">This month</span><span class="kpi-value" id="incMonth">$0.00</span></div>
+            <div class="kpi"><span class="kpi-label">Dividends</span><span class="kpi-value" id="incDiv">$0.00</span></div>
+            <div class="kpi"><span class="kpi-label">To purify</span><span class="kpi-value" id="incPurify">$0.00</span><span class="kpi-sub" id="incPurifySub">impermissible share of dividends</span></div>
           </div>
-          <p class="hint">Spot price multiplied by purity. Jewellers add making charges on top.</p>
-        </div>
-        <div class="card">
-          <h2>Nisab today</h2>
-          <div class="nisab">
-            <div><span class="kpi-label">Gold nisab · 85g of 24k</span><span class="big" id="nGold">-</span></div>
-            <div><span class="kpi-label">Silver nisab · 595g of silver</span><span class="big" id="nSilver">-</span></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Log income</h2>
+              <form id="incForm" class="form" autocomplete="off">
+                <div class="row">
+                  <label>Source
+                    <input id="iSource" placeholder="e.g. Salary, AAPL dividend" required>
+                  </label>
+                  <label>Category
+                    <select id="iCat">
+                      <option>Salary</option><option>Business</option><option value="Dividend">Dividend</option>
+                      <option>Capital gain</option><option>Rental</option><option>Other</option>
+                    </select>
+                  </label>
+                </div>
+                <label id="iSymWrap" hidden>Dividend from
+                  <select id="iSym"></select>
+                </label>
+                <div class="row">
+                  <label>Amount ($)
+                    <input id="iAmount" type="number" min="0.01" step="0.01" required>
+                  </label>
+                  <label>Date
+                    <input id="iDate" type="date" required>
+                  </label>
+                </div>
+                <button type="submit" class="btn primary">Add income</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Zakat calculator</h2>
+              <form id="zakatForm" class="form" autocomplete="off">
+                <div class="row">
+                  <label>Cash &amp; savings ($)
+                    <input id="zCash" type="number" min="0" step="0.01" value="0">
+                  </label>
+                  <label>Gold &amp; silver ($)
+                    <input id="zGold" type="number" min="0" step="0.01" value="0">
+                  </label>
+                </div>
+                <div class="row">
+                  <label>Debts due now ($)
+                    <input id="zDebt" type="number" min="0" step="0.01" value="0">
+                  </label>
+                  <label>Nisab ($)
+                    <input id="zNisab" type="number" min="0" step="0.01" value="6000" title="Value of 85g of gold (or 595g of silver) today">
+                  </label>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn sm" id="zUseGold">Gold nisab: <span id="zGoldN">-</span></button>
+                  <button type="button" class="btn sm" id="zUseSilver">Silver nisab: <span id="zSilverN">-</span></button>
+                </div>
+                <label class="check"><input type="checkbox" id="zStocks" checked> Include portfolio value (<span id="zStockVal">$0.00</span>)</label>
+              </form>
+              <div class="zakat-result">
+                <div><span class="kpi-label">Zakatable wealth</span><span id="zWealth" class="big">$0.00</span></div>
+                <div><span class="kpi-label">Zakat due (2.5%)</span><span id="zDue" class="big accent">$0.00</span></div>
+              </div>
+              <p class="hint" id="zNote">Set nisab to today's value of 85g of gold. Zakat applies once wealth above nisab has been held for one lunar year.</p>
+            </div>
           </div>
-          <p class="hint">Many scholars use the silver nisab, since it is lower and benefits more people in need. Others use gold. Pick one for your Zakat calculation.</p>
-          <div class="btn-row">
-            <button class="btn" id="useGoldNisab">Use gold nisab for Zakat</button>
-            <button class="btn" id="useSilverNisab">Use silver nisab for Zakat</button>
+
+          <div class="card">
+            <h2>Income history</h2>
+            <div class="table-scroll">
+              <table class="holdings">
+                <thead><tr><th>Date</th><th>Source</th><th>Category</th><th class="num">Amount</th><th class="num">To purify</th><th></th></tr></thead>
+                <tbody id="incBody"></tbody>
+              </table>
+            </div>
+            <p class="empty" id="incEmpty">No income logged yet.</p>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================= INCOME ================= -->
-    <section class="panel" id="tab-income" role="tabpanel" hidden>
-      <div class="kpis">
-        <div class="kpi"><span class="kpi-label">Total income</span><span class="kpi-value" id="incTotal">$0.00</span></div>
-        <div class="kpi"><span class="kpi-label">This month</span><span class="kpi-value" id="incMonth">$0.00</span></div>
-        <div class="kpi"><span class="kpi-label">Dividends</span><span class="kpi-value" id="incDiv">$0.00</span></div>
-        <div class="kpi"><span class="kpi-label">To purify (give to charity)</span><span class="kpi-value" id="incPurify">$0.00</span><span class="kpi-sub" id="incPurifySub">impermissible share of dividends</span></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h2>Log income</h2>
-          <form id="incForm" class="form" autocomplete="off">
-            <div class="row">
-              <label>Source
-                <input id="iSource" placeholder="e.g. Salary, Business, AAPL dividend" required>
-              </label>
-              <label>Category
-                <select id="iCat">
-                  <option>Salary</option><option>Business</option><option value="Dividend">Dividend</option>
-                  <option>Capital gain</option><option>Rental</option><option>Other</option>
-                </select>
-              </label>
+        <!-- ================= SETTINGS ================= -->
+        <section class="panel settings" id="tab-settings" role="tabpanel" hidden>
+          <div class="card">
+            <h2>Account &amp; sync</h2>
+            <p id="acctSummary">Log in to save your portfolio to your account and see it on your phone and computer.</p>
+            <div class="btn-row" id="acctActions"></div>
+          </div>
+          <div class="card">
+            <h2>Appearance</h2>
+            <div class="skin-pick" id="skinPick" role="group" aria-label="Theme">
+              <button data-skin="system"><span class="skin-swatch system"></span>System<small>Matches your device</small></button>
+              <button data-skin="light"><span class="skin-swatch light"></span>Light<small>Bright and clean</small></button>
+              <button data-skin="dark"><span class="skin-swatch dark"></span>Dark<small>Easy on the eyes</small></button>
             </div>
-            <label id="iSymWrap" hidden>Dividend from
-              <select id="iSym"></select>
-            </label>
-            <div class="row">
-              <label>Amount ($)
-                <input id="iAmount" type="number" min="0.01" step="0.01" required>
-              </label>
-              <label>Date
-                <input id="iDate" type="date" required>
-              </label>
+          </div>
+          <div class="card">
+            <h2>Screening method</h2>
+            <p>Which Shariah standard decides halal or not. Every stock page also shows the others.</p>
+            <div class="skin-pick method-cards" id="methodPick" role="group" aria-label="Screening method">
+              <button data-m="aaoifi"><strong>AAOIFI</strong><small>Strictest. Debt and cash under 30% of today's market value.</small></button>
+              <button data-m="sp"><strong>S&amp;P Shariah</strong><small>Under 33% of the 36-month average market value; receivables under 49%.</small></button>
+              <button data-m="djim"><strong>Dow Jones Islamic</strong><small>Under 33% of the 24-month average market value, receivables included.</small></button>
+              <button data-m="msci"><strong>MSCI Islamic</strong><small>Under 33.33% of total assets, so it doesn't swing with the share price.</small></button>
             </div>
-            <button type="submit" class="btn primary">Add income</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2>Zakat calculator</h2>
-          <form id="zakatForm" class="form" autocomplete="off">
-            <div class="row">
-              <label>Cash &amp; savings ($)
-                <input id="zCash" type="number" min="0" step="0.01" value="0">
-              </label>
-              <label>Gold &amp; silver value ($)
-                <input id="zGold" type="number" min="0" step="0.01" value="0">
-              </label>
-            </div>
-            <div class="row">
-              <label>Debts due now ($)
-                <input id="zDebt" type="number" min="0" step="0.01" value="0">
-              </label>
-              <label>Nisab threshold ($)
-                <input id="zNisab" type="number" min="0" step="0.01" value="6000" title="Value of 85g of gold (or 595g of silver) today">
-              </label>
-            </div>
+            <p class="hint">All methods: impermissible income under 5% of revenue. Missing data counts as unverified, and a ratio within 2 points of a limit is marked borderline.</p>
+            <label class="check"><input type="checkbox" id="purifyGains"> Also purify capital gains (the impermissible share of profits from sales, as some scholars advise)</label>
+          </div>
+          <div class="card">
+            <h2>Live stock prices</h2>
+            <p>From <a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a> (free key). Without one, the app shows simulated demo prices.</p>
+            <form id="keyForm" class="form inline" autocomplete="off">
+              <input id="apiKey" type="password" placeholder="Finnhub API key">
+              <button class="btn primary" type="submit">Save &amp; connect</button>
+              <button class="btn" type="button" id="clearKey">Use demo</button>
+            </form>
+            <p class="key-status" id="fhStatus" role="status"></p>
+          </div>
+          <div class="card">
+            <h2>Price history, gold &amp; silver</h2>
+            <p>From <a href="https://twelvedata.com/register" target="_blank" rel="noopener">Twelve Data</a> (free: 800 requests a day).</p>
+            <form id="tdForm" class="form inline" autocomplete="off">
+              <input id="tdKey" type="password" placeholder="Twelve Data API key">
+              <button class="btn primary" type="submit">Save &amp; connect</button>
+              <button class="btn" type="button" id="clearTd">Remove</button>
+            </form>
+            <p class="key-status" id="tdStatus" role="status"></p>
+          </div>
+          <div class="card">
+            <h2>Import trades</h2>
+            <p>Bring in buys, sells and dividends from a Robinhood activity report (CSV). No login or password needed.</p>
+            <button class="btn" id="openImport2">Import trades (CSV)</button>
+          </div>
+          <div class="card">
+            <h2>Your data</h2>
+            <p>Logged out, your data is saved in this browser only. Export a backup to keep a copy.</p>
             <div class="btn-row">
-              <button type="button" class="btn sm" id="zUseGold">Gold nisab: <span id="zGoldN">-</span></button>
-              <button type="button" class="btn sm" id="zUseSilver">Silver nisab: <span id="zSilverN">-</span></button>
+              <button class="btn" id="exportBtn">Export backup</button>
+              <label class="btn">Import backup<input type="file" id="importFile" accept="application/json" hidden></label>
+              <button class="btn danger" id="resetBtn">Delete all data</button>
             </div>
-            <label class="check"><input type="checkbox" id="zStocks" checked> Include portfolio value (<span id="zStockVal">$0.00</span>)</label>
-          </form>
-          <div class="zakat-result">
-            <div><span class="kpi-label">Zakatable wealth</span><span id="zWealth" class="big">$0.00</span></div>
-            <div><span class="kpi-label">Zakat due (2.5%)</span><span id="zDue" class="big accent">$0.00</span></div>
           </div>
-          <p class="hint" id="zNote">Set nisab to today's value of 85g of gold. Zakat applies once wealth above nisab has been held for one lunar year.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Income history</h2>
-        <div class="table-scroll">
-          <table class="holdings">
-            <thead><tr><th>Date</th><th>Source</th><th>Category</th><th class="num">Amount</th><th class="num">To purify</th><th></th></tr></thead>
-            <tbody id="incBody"></tbody>
-          </table>
-        </div>
-        <p class="empty" id="incEmpty">No income logged yet.</p>
-      </div>
-    </section>
-
-    <!-- ================= SCREENER ================= -->
-    <section class="panel" id="tab-screener" role="tabpanel" hidden>
-      <div class="card">
-        <h2>Check any stock</h2>
-        <form id="screenForm" class="form inline" autocomplete="off">
-          <input id="sSymbol" placeholder="Ticker, e.g. NVDA" list="tickerList" required>
-          <button class="btn primary" type="submit">Screen</button>
-        </form>
-        <div class="filters" id="screenFilters" role="group" aria-label="Filter by status">
-          <button class="active" data-f="all">All</button>
-          <button data-f="halal">✓ Halal</button>
-          <button data-f="doubtful">! Doubtful</button>
-          <button data-f="haram">✕ Not compliant</button>
-        </div>
-        <div class="screen-grid" id="screenGrid"></div>
-      </div>
-    </section>
-
-    <!-- ================= SETTINGS ================= -->
-    <section class="panel" id="tab-settings" role="tabpanel" hidden>
-      <div class="card narrow">
-        <h2>Account &amp; sync</h2>
-        <p id="acctSummary">Log in to save your portfolio to your account and see it on your phone and computer.</p>
-        <div class="btn-row" id="acctActions"></div>
-      </div>
-      <div class="card narrow">
-        <h2>Screening method</h2>
-        <p>Which Shariah standard decides halal or not. Every stock page also shows how it does under the others.</p>
-        <div class="skin-pick method-cards" id="methodPick" role="group" aria-label="Screening method">
-          <button data-m="aaoifi"><strong>AAOIFI</strong><small>Strictest. Debt and cash under 30% of today's market value.</small></button>
-          <button data-m="sp"><strong>S&amp;P Shariah</strong><small>Under 33% of the 36-month average market value; receivables under 49%.</small></button>
-          <button data-m="djim"><strong>Dow Jones Islamic</strong><small>Under 33% of the 24-month average market value, receivables included.</small></button>
-          <button data-m="msci"><strong>MSCI Islamic</strong><small>Under 33.33% of total assets, so it doesn't swing with the share price.</small></button>
-        </div>
-        <p class="hint">All methods: impermissible income under 5% of revenue. Missing data is treated as unverified (gold), and a ratio within 2 points of a limit is marked borderline (gold).</p>
-        <label class="check"><input type="checkbox" id="purifyGains"> Also purify capital gains (give the impermissible share of profits from sales to charity, as some scholars advise)</label>
-      </div>
-      <div class="card narrow">
-        <h2>Appearance</h2>
-        <p>Choose the look of the dashboard.</p>
-        <div class="skin-pick" id="skinPick" role="group" aria-label="Appearance">
-          <button data-skin="onyx"><span class="skin-swatch onyx"></span>Onyx<small>Black, sleek</small></button>
-          <button data-skin="forest"><span class="skin-swatch forest"></span>Forest<small>Classic green header, follows light/dark mode</small></button>
-        </div>
-      </div>
-      <div class="card narrow">
-        <h2>Import trades</h2>
-        <p>Bring in your real buys, sells and dividends from a Robinhood activity report (CSV file). No login or password needed.</p>
-        <button class="btn primary" id="openImport2">Import trades (CSV)</button>
-      </div>
-      <div class="card narrow">
-        <h2>Live price connection</h2>
-        <p>Live prices come from <a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a>. Create a free account, copy your API key and paste it below. Without a key the dashboard shows simulated demo prices.</p>
-        <form id="keyForm" class="form inline" autocomplete="off">
-          <input id="apiKey" type="password" placeholder="Finnhub API key">
-          <button class="btn primary" type="submit">Save &amp; connect</button>
-          <button class="btn" type="button" id="clearKey">Use demo</button>
-        </form>
-        <p class="key-status" id="fhStatus" role="status"></p>
-        <p class="hint">Your key is stored only in this browser (localStorage).</p>
-      </div>
-      <div class="card narrow">
-        <h2>Price history &amp; gold/silver</h2>
-        <p>Stock growth charts and gold/silver prices come from <a href="https://twelvedata.com/register" target="_blank" rel="noopener">Twelve Data</a> (free: 800 requests a day). Without a key the charts use simulated demo data, or the prices recorded while you have the app open.</p>
-        <form id="tdForm" class="form inline" autocomplete="off">
-          <input id="tdKey" type="password" placeholder="Twelve Data API key">
-          <button class="btn primary" type="submit">Save &amp; connect</button>
-          <button class="btn" type="button" id="clearTd">Remove</button>
-        </form>
-        <p class="key-status" id="tdStatus" role="status"></p>
-      </div>
-      <div class="card narrow">
-        <h2>How live updates work</h2>
-        <ul class="plain">
-          <li>The app runs in your browser. While the page is open, stock prices stream live from Finnhub during market hours and refresh every minute. Gold and silver refresh every 10 minutes.</li>
-          <li>Nothing runs while the page is closed. When you open it again it fetches the latest prices straight away.</li>
-          <li>No server or Claude connector is needed, only the two free API keys above.</li>
-        </ul>
-      </div>
-      <div class="card narrow">
-        <h2>Your data</h2>
-        <p>Holdings and income are saved in this browser. Export a backup to move them to another device.</p>
-        <div class="btn-row">
-          <button class="btn" id="exportBtn">Export backup</button>
-          <label class="btn">Import backup<input type="file" id="importFile" accept="application/json" hidden></label>
-          <button class="btn danger" id="resetBtn">Delete all data</button>
-        </div>
-      </div>
-      <div class="card narrow">
-        <h2>How screening works</h2>
-        <p>Each stock is checked against two screens, following AAOIFI-style standards:</p>
-        <ol>
-          <li><strong>Business screen</strong> - the core business must not be riba (interest-based finance), alcohol, music &amp; entertainment, gambling, tobacco, pork, or conventional insurance.</li>
-          <li><strong>Financial screen</strong> - impermissible revenue under 5%, interest-bearing debt and cash each under ~33% of market cap.</li>
-        </ol>
-        <p>Compliant stocks with a small impermissible share require <em>purification</em>: give that percentage of dividends to charity.</p>
-        <p class="hint">Classifications here are estimates for guidance only, not a fatwa. Confirm with a dedicated screener (Zoya, Musaffa, IdealRatings) or a qualified scholar. You can override any stock's status from its details panel.</p>
-      </div>
-    </section>
-  </main>
+          <div class="card">
+            <h2>How it works</h2>
+            <ul class="plain">
+              <li><strong>Prices</strong> stream live from Finnhub while the app is open; gold and silver refresh every 10 minutes.</li>
+              <li><strong>Screening</strong> runs every night from SEC filings, under the method you choose, and checks SPUS, HLAL and UMMA holdings.</li>
+              <li><strong>Purification:</strong> for compliant stocks with a small impermissible share, give that percentage of dividends to charity.</li>
+            </ul>
+            <p class="hint">Guidance only, not a fatwa. Confirm with a qualified scholar or a dedicated screener. You can override any stock's status from its page.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <!-- ================= DETAILS MODAL ================= -->
   <div class="modal" id="modal" hidden>
@@ -411,8 +447,6 @@
       <div id="modalBody"></div>
     </div>
   </div>
-
-  <footer>Guidance only - not financial or religious advice. Always verify compliance with a qualified scholar.</footer>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
