@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T15:52:06.109Z",
+ "generated": "2026-11-30T09:20:24.187Z",
  "method": "Financial screens from SEC XBRL filings under four published methodologies; fund holdings from SEC N-PORT filings; optional 10-K review by Claude.",
  "methods": {
   "aaoifi": {
@@ -79,10 +79,12 @@
     "receivables": 43817000000,
     "totalAssets": 404548000000,
     "shares": 14532182000,
-    "marketCap": 5210368208670.867,
+    "marketCap": 5210368534280,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 358.54,
+    "prevClose": 355.58,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -103,7 +105,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 5210368208670.867,
+     "baseValue": 5210368534280,
      "result": "pass"
     },
     "sp": {
@@ -180,7 +182,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -210,7 +212,7 @@
     },
     {
      "asOf": "2026-09-26",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -236,10 +238,12 @@
     "receivables": 62084000000,
     "totalAssets": 779403000000,
     "shares": 7426194552,
-    "marketCap": 3659999823751.766,
+    "marketCap": 3659999984953.2,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 492.85,
+    "prevClose": 489.93,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -260,7 +264,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 3659999823751.766,
+     "baseValue": 3659999984953.2,
      "result": "pass"
     },
     "sp": {
@@ -337,7 +341,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -367,7 +371,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -393,10 +397,12 @@
     "receivables": 63059000000,
     "totalAssets": 320272000000,
     "shares": 24100000000,
-    "marketCap": 3626809074133.208,
+    "marketCap": 3626809000000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 150.49,
+    "prevClose": 149.3,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -417,7 +423,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 3626809074133.208,
+     "baseValue": 3626809000000,
      "result": "pass"
     },
     "sp": {
@@ -494,7 +500,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -512,7 +518,7 @@
    "history": [
     {
      "asOf": "2026-07-26",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -538,18 +544,20 @@
     "receivables": 4636000000,
     "totalAssets": 157517000000,
     "shares": 3952757946,
-    "marketCap": 1501178406279.1863,
+    "marketCap": 1581103178400,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 400,
+    "prevClose": 380.14,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.77,
-      "debt": 0.53,
-      "cash": 3.03
+      "debt": 0.5,
+      "cash": 2.87
      },
      "limits": {
       "interest": 5,
@@ -562,7 +570,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1501178406279.1863,
+     "baseValue": 1581103178400,
      "result": "pass"
     },
     "sp": {
@@ -639,7 +647,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -657,7 +665,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -683,10 +691,12 @@
     "receivables": 9209000000,
     "totalAssets": 94812000000,
     "shares": 1640087251,
-    "marketCap": 696282651873.5754,
+    "marketCap": 696282641539.54,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 424.54,
+    "prevClose": 406.03,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -707,7 +717,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 696282651873.5754,
+     "baseValue": 696282641539.54,
      "result": "pass"
     },
     "sp": {
@@ -784,7 +794,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -812,7 +822,7 @@
     },
     {
      "asOf": "2026-09-26",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -854,10 +864,12 @@
     "receivables": 2081000000,
     "totalAssets": 29981000000,
     "shares": 389200000,
-    "marketCap": 91380271584.92656,
+    "marketCap": 91380268000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 234.79,
+    "prevClose": 232.83,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -878,7 +890,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 91380271584.92656,
+     "baseValue": 91380268000,
      "result": "pass"
     },
     "sp": {
@@ -955,7 +967,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -973,7 +985,7 @@
    "history": [
     {
      "asOf": "2026-08-28",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -999,10 +1011,12 @@
     "receivables": 6320000000,
     "totalAssets": 109620000000,
     "shares": 823000000,
-    "marketCap": 163126835554.0209,
+    "marketCap": 163126830000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 198.21,
+    "prevClose": 197.21,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -1023,7 +1037,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 163126835554.0209,
+     "baseValue": 163126830000,
      "result": "pass"
     },
     "sp": {
@@ -1100,7 +1114,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -1118,7 +1132,7 @@
    "history": [
     {
      "asOf": "2026-07-31",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1144,18 +1158,20 @@
     "receivables": 22716000000,
     "totalAssets": 478836000000,
     "shares": 2574000000,
-    "marketCap": 1607773411920.012,
+    "marketCap": 1618943040000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 628.96,
+    "prevClose": 609.89,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.98,
-      "debt": 5.22,
-      "cash": 5.13
+      "debt": 5.19,
+      "cash": 5.09
      },
      "limits": {
       "interest": 5,
@@ -1168,7 +1184,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1607773411920.012,
+     "baseValue": 1618943040000,
      "result": "pass"
     },
     "sp": {
@@ -1245,7 +1261,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "HLAL"
@@ -1262,7 +1278,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1288,10 +1304,12 @@
     "receivables": 18987000000,
     "totalAssets": 197425000000,
     "shares": 2407310266,
-    "marketCap": 663238067416.9749,
+    "marketCap": 663238051385.66,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 275.51,
+    "prevClose": 273.94,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -1312,7 +1330,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 663238067416.9749,
+     "baseValue": 663238051385.66,
      "result": "pass"
     },
     "sp": {
@@ -1389,7 +1407,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -1407,7 +1425,7 @@
    "history": [
     {
      "asOf": "2026-09-27",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1433,10 +1451,12 @@
     "receivables": 22089000000,
     "totalAssets": 148072000000,
     "shares": 940745031,
-    "marketCap": 1309874488737.0513,
+    "marketCap": 1309874566263.78,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 1392.38,
+    "prevClose": 1392.22,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -1457,7 +1477,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1309874488737.0513,
+     "baseValue": 1309874566263.78,
      "result": "pass"
     },
     "sp": {
@@ -1534,7 +1554,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -1562,7 +1582,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1588,10 +1608,12 @@
     "receivables": 14192000000,
     "totalAssets": 204544000000,
     "shares": 5699853733,
-    "marketCap": 162559817035.93533,
+    "marketCap": 162559828465.16,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 28.52,
+    "prevClose": 28.46,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -1612,7 +1634,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 162559817035.93533,
+     "baseValue": 162559828465.16,
      "result": "fail"
     },
     "sp": {
@@ -1689,7 +1711,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "HLAL"
@@ -1716,7 +1738,7 @@
     },
     {
      "asOf": "2026-09-27",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -1742,18 +1764,20 @@
     "receivables": 66533000000,
     "totalAssets": 470917000000,
     "shares": 4079222444,
-    "marketCap": 763792750000,
+    "marketCap": 653409851079.92,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 160.18,
+    "prevClose": 158.08,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 3.89,
-      "cash": 1.59
+      "debt": 4.55,
+      "cash": 1.86
      },
      "limits": {
       "interest": 5,
@@ -1766,7 +1790,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 763792750000,
+     "baseValue": 653409851079.92,
      "result": "incomplete"
     },
     "sp": {
@@ -1844,7 +1868,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -1872,7 +1896,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -1898,10 +1922,12 @@
     "receivables": 23400000000,
     "totalAssets": 333786000000,
     "shares": 1965421686,
-    "marketCap": 417553819435.6406,
+    "marketCap": 417553837190.69995,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 212.45,
+    "prevClose": 210.95,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -1922,7 +1948,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 417553819435.6406,
+     "baseValue": 417553837190.69995,
      "result": "incomplete"
     },
     "sp": {
@@ -2000,7 +2026,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "HLAL"
@@ -2027,7 +2053,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -2053,10 +2079,12 @@
     "receivables": 6620000000,
     "totalAssets": 133132000000,
     "shares": 2317783143,
-    "marketCap": 400651994610.99414,
+    "marketCap": 400651994098.98004,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 172.86,
+    "prevClose": 173.23,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -2077,7 +2105,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 400651994610.99414,
+     "baseValue": 400651994098.98004,
      "result": "pass"
     },
     "sp": {
@@ -2154,7 +2182,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -2172,7 +2200,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2198,10 +2226,12 @@
     "receivables": 3571000000,
     "totalAssets": 107950000000,
     "shares": 4301902335,
-    "marketCap": 419005272558.3584,
+    "marketCap": 419005287429,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 97.4,
+    "prevClose": 97.59,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -2222,7 +2252,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 419005272558.3584,
+     "baseValue": 419005287429,
      "result": "pass"
     },
     "sp": {
@@ -2299,7 +2329,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "HLAL"
@@ -2326,7 +2356,7 @@
     },
     {
      "asOf": "2026-10-02",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2352,10 +2382,12 @@
     "receivables": 13623000000,
     "totalAssets": 111976000000,
     "shares": 1362741092,
-    "marketCap": 197052351423.0807,
+    "marketCap": 197052361903.19998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 144.6,
+    "prevClose": 143.93,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -2376,7 +2408,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 197052351423.0807,
+     "baseValue": 197052361903.19998,
      "result": "pass"
     },
     "sp": {
@@ -2453,7 +2485,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS"
@@ -2470,7 +2502,7 @@
    "history": [
     {
      "asOf": "2026-09-05",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2496,18 +2528,20 @@
     "receivables": 5242000000,
     "totalAssets": 37794000000,
     "shares": 855351589,
-    "marketCap": 55431727715.34861,
+    "marketCap": 31921721301.48,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 37.32,
+    "prevClose": 36.66,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.6,
-      "debt": 14.24,
-      "cash": 12.45
+      "debt": 24.73,
+      "cash": 21.62
      },
      "limits": {
       "interest": 5,
@@ -2520,7 +2554,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 55431727715.34861,
+     "baseValue": 31921721301.48,
      "result": "pass"
     },
     "sp": {
@@ -2597,7 +2631,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -2615,7 +2649,7 @@
    "history": [
     {
      "asOf": "2026-08-31",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2641,10 +2675,12 @@
     "receivables": 6924000000,
     "totalAssets": 110102000000,
     "shares": 997852247,
-    "marketCap": 361372196271.1671,
+    "marketCap": 361372191251.05,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 362.15,
+    "prevClose": 361.26,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -2665,7 +2701,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 361372196271.1671,
+     "baseValue": 361372191251.05,
      "result": "pass"
     },
     "sp": {
@@ -2742,7 +2778,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS"
@@ -2771,7 +2807,7 @@
     },
     {
      "asOf": "2026-11-01",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2797,10 +2833,12 @@
     "receivables": null,
     "totalAssets": 14664000000,
     "shares": 1304953255,
-    "marketCap": 182403093513.27393,
+    "marketCap": 185016272493.9,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 141.78,
+    "prevClose": 133.4,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -2808,7 +2846,7 @@
      "ratios": {
       "interest": null,
       "debt": null,
-      "cash": 2.88
+      "cash": 2.84
      },
      "limits": {
       "interest": 5,
@@ -2821,7 +2859,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 182403093513.27393,
+     "baseValue": 185016272493.9,
      "result": "incomplete"
     },
     "sp": {
@@ -2901,7 +2939,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -2926,7 +2964,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -2952,10 +2990,12 @@
     "receivables": 98242000000,
     "totalAssets": 1243390000000,
     "shares": 10813138306,
-    "marketCap": 2747834468794.903,
+    "marketCap": 2747834706320.72,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 254.12,
+    "prevClose": 244.43,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -2976,7 +3016,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 2747834468794.903,
+     "baseValue": 2747834706320.72,
      "result": "pass"
     },
     "sp": {
@@ -3053,7 +3093,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -3078,7 +3118,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3104,18 +3144,20 @@
     "receivables": 72784000000,
     "totalAssets": 1003312000000,
     "shares": 12230000000,
-    "marketCap": 3380358240000,
+    "marketCap": 3362760799999.9995,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 274.96,
+    "prevClose": 273.1,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.08,
-      "debt": 3.77,
-      "cash": 7.84
+      "debt": 3.79,
+      "cash": 7.88
      },
      "limits": {
       "interest": 5,
@@ -3128,7 +3170,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 3380358240000,
+     "baseValue": 3362760799999.9995,
      "result": "pass"
     },
     "sp": {
@@ -3205,7 +3247,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [
     "SPUS",
@@ -3233,7 +3275,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3259,18 +3301,20 @@
     "receivables": 3749000000,
     "totalAssets": 94360000000,
     "shares": 469280842,
-    "marketCap": 768738890000,
+    "marketCap": 201584278489.52,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 429.56,
+    "prevClose": 424.39,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 2.62,
-      "debt": 2.87,
-      "cash": 1.68
+      "debt": 10.95,
+      "cash": 6.42
      },
      "limits": {
       "interest": 5,
@@ -3283,7 +3327,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 768738890000,
+     "baseValue": 201584278489.52,
      "result": "pass"
     },
     "sp": {
@@ -3360,7 +3404,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -3387,7 +3431,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3413,18 +3457,20 @@
     "receivables": 5258000000,
     "totalAssets": 58149000000,
     "shares": 122530193,
-    "marketCap": 581039592194.031,
+    "marketCap": 81722737523.28,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 666.96,
+    "prevClose": 659.97,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.15,
-      "debt": 4.12,
-      "cash": 1.75
+      "debt": 29.29,
+      "cash": 12.42
      },
      "limits": {
       "interest": 5,
@@ -3437,7 +3483,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 581039592194.031,
+     "baseValue": 81722737523.28,
      "result": "pass"
     },
     "sp": {
@@ -3514,7 +3560,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -3539,7 +3585,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3565,10 +3611,12 @@
     "receivables": 3959000000,
     "totalAssets": 89045000000,
     "shares": 443129349,
-    "marketCap": 486471839832.24927,
+    "marketCap": 486471830625.69,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 1097.81,
+    "prevClose": 1086.81,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -3589,7 +3637,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 486471839832.24927,
+     "baseValue": 486471830625.69,
      "result": "pass"
     },
     "sp": {
@@ -3666,7 +3714,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -3683,7 +3731,7 @@
    "history": [
     {
      "asOf": "2026-08-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3709,18 +3757,20 @@
     "receivables": 11075000000,
     "totalAssets": 293914000000,
     "shares": 7933746241,
-    "marketCap": 979897000000,
+    "marketCap": 1056219637064.33,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 133.13,
+    "prevClose": 131.94,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.05,
-      "debt": 5.14,
-      "cash": 1.18
+      "debt": 4.77,
+      "cash": 1.09
      },
      "limits": {
       "interest": 5,
@@ -3733,7 +3783,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 979897000000,
+     "baseValue": 1056219637064.33,
      "result": "pass"
     },
     "sp": {
@@ -3810,7 +3860,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -3825,7 +3875,7 @@
    "history": [
     {
      "asOf": "2026-07-31",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3851,10 +3901,12 @@
     "receivables": 2483000000,
     "totalAssets": 60657000000,
     "shares": 705784744,
-    "marketCap": 199468880111.47537,
+    "marketCap": 199468884349.28,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 282.62,
+    "prevClose": 283.5,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -3875,7 +3927,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 199468880111.47537,
+     "baseValue": 199468884349.28,
      "result": "incomplete"
     },
     "sp": {
@@ -3953,7 +4005,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -3978,7 +4030,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -4004,10 +4056,12 @@
     "receivables": null,
     "totalAssets": 5091545000000,
     "shares": 2655609509,
-    "marketCap": 857655656154.782,
+    "marketCap": 857655647026.6399,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 322.96,
+    "prevClose": 316.74,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -4028,7 +4082,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 857655656154.782,
+     "baseValue": 857655647026.6399,
      "result": "fail"
     },
     "sp": {
@@ -4106,7 +4160,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -4131,7 +4185,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4157,10 +4211,12 @@
     "receivables": null,
     "totalAssets": 3427704000000,
     "shares": 6900209006,
-    "marketCap": 338593261249.6978,
+    "marketCap": 338593255924.42,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 49.07,
+    "prevClose": 48.54,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -4181,7 +4237,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 338593261249.6978,
+     "baseValue": 338593255924.42,
      "result": "fail"
     },
     "sp": {
@@ -4259,7 +4315,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -4284,7 +4340,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4310,18 +4366,20 @@
     "receivables": null,
     "totalAssets": 2253291000000,
     "shares": 3001850317,
-    "marketCap": 250354320000,
+    "marketCap": 246992244082.76,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 82.28,
+    "prevClose": 80.94,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 6.03,
-      "debt": 88.29,
-      "cash": 71.64
+      "debt": 89.49,
+      "cash": 72.62
      },
      "limits": {
       "interest": 5,
@@ -4334,7 +4392,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 250354320000,
+     "baseValue": 246992244082.76,
      "result": "fail"
     },
     "sp": {
@@ -4412,7 +4470,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -4437,7 +4495,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4463,18 +4521,20 @@
     "receivables": null,
     "totalAssets": 2657202000000,
     "shares": 1749319009,
-    "marketCap": 191325087521.61615,
+    "marketCap": 202203784250.31,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 115.59,
+    "prevClose": 113.33,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 167.63,
-      "debt": 202.61,
-      "cash": 182.71
+      "debt": 191.71,
+      "cash": 172.88
      },
      "limits": {
       "interest": 5,
@@ -4487,7 +4547,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 191325087521.61615,
+     "baseValue": 202203784250.31,
      "result": "fail"
     },
     "sp": {
@@ -4565,7 +4625,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -4582,7 +4642,7 @@
    "history": [
     {
      "asOf": "2025-12-31",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4608,10 +4668,12 @@
     "receivables": null,
     "totalAssets": 2180426000000,
     "shares": 288434583,
-    "marketCap": 234459842551.72855,
+    "marketCap": 234459819483.21,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 812.87,
+    "prevClose": 801.03,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -4632,7 +4694,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 234459842551.72855,
+     "baseValue": 234459819483.21,
      "result": "fail"
     },
     "sp": {
@@ -4710,7 +4772,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -4735,7 +4797,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4761,10 +4823,12 @@
     "receivables": null,
     "totalAssets": 1692027000000,
     "shares": 1563043865,
-    "marketCap": 267092933380.194,
+    "marketCap": 267092935651.19998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 170.88,
+    "prevClose": 167.55,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -4785,7 +4849,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 267092933380.194,
+     "baseValue": 267092935651.19998,
      "result": "fail"
     },
     "sp": {
@@ -4863,7 +4927,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -4888,7 +4952,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4914,10 +4978,12 @@
     "receivables": null,
     "totalAssets": 1303907000000,
     "shares": 941481,
-    "marketCap": 1235074750534.3977,
+    "marketCap": 546802749.99,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 580.79,
+    "prevClose": 579.32,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -4925,7 +4991,7 @@
      "ratios": {
       "interest": null,
       "debt": null,
-      "cash": 3.37
+      "cash": 7618.47
      },
      "limits": {
       "interest": 5,
@@ -4935,11 +5001,11 @@
      "pass": {
       "interest": null,
       "debt": null,
-      "cash": true
+      "cash": false
      },
      "base": "marketCap",
-     "baseValue": 1235074750534.3977,
-     "result": "incomplete"
+     "baseValue": 546802749.99,
+     "result": "fail"
     },
     "sp": {
      "ratios": {
@@ -5018,7 +5084,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5043,9 +5109,9 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
-      "aaoifi": "incomplete",
+      "aaoifi": "fail",
       "sp": "incomplete",
       "djim": "incomplete",
       "msci": "incomplete"
@@ -5069,18 +5135,20 @@
     "receivables": 20543000000,
     "totalAssets": 312782000000,
     "shares": 896022611,
-    "marketCap": 365294176644,
+    "marketCap": 314871305731.51,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 351.41,
+    "prevClose": 346.19,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.88,
-      "debt": 18.81,
-      "cash": 7.94
+      "debt": 21.82,
+      "cash": 9.22
      },
      "limits": {
       "interest": 5,
@@ -5093,7 +5161,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 365294176644,
+     "baseValue": 314871305731.51,
      "result": "pass"
     },
     "sp": {
@@ -5170,7 +5238,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5197,7 +5265,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5223,18 +5291,20 @@
     "receivables": 1653000000,
     "totalAssets": 10791000000,
     "shares": 1069,
-    "marketCap": 16017620000,
+    "marketCap": 34635.6,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 32.4,
+    "prevClose": 32.46,
+    "priceAt": "2026-11-27T18:40:37.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 29.37,
-      "cash": 3.68
+      "debt": 13581401.79,
+      "cash": 1700562.43
      },
      "limits": {
       "interest": 5,
@@ -5243,12 +5313,12 @@
      },
      "pass": {
       "interest": null,
-      "debt": true,
-      "cash": true
+      "debt": false,
+      "cash": false
      },
      "base": "marketCap",
-     "baseValue": 16017620000,
-     "result": "incomplete"
+     "baseValue": 34635.6,
+     "result": "fail"
     },
     "sp": {
      "ratios": {
@@ -5325,7 +5395,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5350,9 +5420,9 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
-      "aaoifi": "incomplete",
+      "aaoifi": "fail",
       "sp": "incomplete",
       "djim": "incomplete",
       "msci": "fail"
@@ -5376,10 +5446,12 @@
     "receivables": 632000000,
     "totalAssets": 27191000000,
     "shares": 336486715,
-    "marketCap": 11107426213.737312,
+    "marketCap": 11107426462.15,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 33.01,
+    "prevClose": 32.51,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -5400,7 +5472,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 11107426213.737312,
+     "baseValue": 11107426462.15,
      "result": "fail"
     },
     "sp": {
@@ -5477,7 +5549,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5504,7 +5576,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -5530,17 +5602,19 @@
     "receivables": 3289064000,
     "totalAssets": 27895903000,
     "shares": 235696543,
-    "marketCap": 42977259691.47725,
+    "marketCap": 42988692477.77,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 182.39,
+    "prevClose": 181.73,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.6,
-      "debt": 22.69,
+      "debt": 22.68,
       "cash": 19.21
      },
      "limits": {
@@ -5554,7 +5628,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 42977259691.47725,
+     "baseValue": 42988692477.77,
      "result": "pass"
     },
     "sp": {
@@ -5631,7 +5705,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5656,7 +5730,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5682,10 +5756,12 @@
     "receivables": 13389000000,
     "totalAssets": 206138000000,
     "shares": 1708029668,
-    "marketCap": 217329691690.42578,
+    "marketCap": 217329694956.31998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 127.24,
+    "prevClose": 125.6,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -5706,7 +5782,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 217329691690.42578,
+     "baseValue": 217329694956.31998,
      "result": "incomplete"
     },
     "sp": {
@@ -5784,7 +5860,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5809,7 +5885,7 @@
     },
     {
      "asOf": "2026-10-03",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -5835,10 +5911,12 @@
     "receivables": null,
     "totalAssets": 58681954000,
     "shares": 4106325903,
-    "marketCap": 250198453010.23148,
+    "marketCap": 250198437269.79,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 60.93,
+    "prevClose": 59.41,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -5859,7 +5937,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 250198453010.23148,
+     "baseValue": 250198437269.79,
      "result": "pass"
     },
     "sp": {
@@ -5937,7 +6015,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -5952,7 +6030,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5981,7 +6059,9 @@
     "marketCap": 23856867864.978065,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 140.98,
+    "prevClose": 139.97,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -6095,7 +6175,7 @@
    "history": [
     {
      "asOf": "2026-08-31",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -6121,17 +6201,19 @@
     "receivables": 808100000,
     "totalAssets": 22601200000,
     "shares": 0,
-    "marketCap": 7505260915.675939,
+    "marketCap": 7509720840,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 40.4,
+    "prevClose": 40.98,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.03,
-      "debt": 79.56,
+      "debt": 79.52,
       "cash": 8.02
      },
      "limits": {
@@ -6145,7 +6227,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 7505260915.675939,
+     "baseValue": 7509720840,
      "result": "fail"
     },
     "sp": {
@@ -6247,7 +6329,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -6273,10 +6355,12 @@
     "receivables": 83032000,
     "totalAssets": 1239388000,
     "shares": 10937000,
-    "marketCap": 2214235185.635114,
+    "marketCap": 2385906550,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 218.15,
+    "prevClose": 217.52,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -6284,7 +6368,7 @@
      "ratios": {
       "interest": 0,
       "debt": null,
-      "cash": 13.91
+      "cash": 12.91
      },
      "limits": {
       "interest": 5,
@@ -6297,7 +6381,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 2214235185.635114,
+     "baseValue": 2385906550,
      "result": "incomplete"
     },
     "sp": {
@@ -6375,7 +6459,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -6390,7 +6474,7 @@
    "history": [
     {
      "asOf": "2026-09-26",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -6416,10 +6500,12 @@
     "receivables": 342000000,
     "totalAssets": 34478000000,
     "shares": 1663436915,
-    "marketCap": 127901660398.44887,
+    "marketCap": 127901664394.35,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 76.89,
+    "prevClose": 76.28,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -6440,7 +6526,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 127901660398.44887,
+     "baseValue": 127901664394.35,
      "result": "pass"
     },
     "sp": {
@@ -6517,7 +6603,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -6542,7 +6628,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -6568,10 +6654,12 @@
     "receivables": 5156000000,
     "totalAssets": 66730000000,
     "shares": 1558655629,
-    "marketCap": 292715540757.513,
+    "marketCap": 292715527126.2,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 187.8,
+    "prevClose": 184.32,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -6592,7 +6680,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 292715540757.513,
+     "baseValue": 292715527126.2,
      "result": "pass"
     },
     "sp": {
@@ -6669,7 +6757,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -6684,7 +6772,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -6710,10 +6798,12 @@
     "receivables": 664000000,
     "totalAssets": 19418000000,
     "shares": 626990133,
-    "marketCap": 25800642032.317654,
+    "marketCap": 25800643972.95,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 41.15,
+    "prevClose": 39.76,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -6734,7 +6824,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 25800642032.317654,
+     "baseValue": 25800643972.95,
      "result": "fail"
     },
     "sp": {
@@ -6811,7 +6901,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -6826,7 +6916,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -6852,10 +6942,12 @@
     "receivables": 1072242000,
     "totalAssets": 39474072000,
     "shares": 253010547,
-    "marketCap": 8928742485.186148,
+    "marketCap": 8928742203.63,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 35.29,
+    "prevClose": 34.65,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -6876,7 +6968,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 8928742485.186148,
+     "baseValue": 8928742203.63,
      "result": "fail"
     },
     "sp": {
@@ -6954,7 +7046,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -6979,7 +7071,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -7005,18 +7097,20 @@
     "receivables": 100449000,
     "totalAssets": 4611396000,
     "shares": 495903000,
-    "marketCap": 8884530249.357508,
+    "marketCap": 8841950490,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 17.83,
+    "prevClose": 17.65,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.78,
-      "debt": 25.17,
-      "cash": 12.39
+      "debt": 25.29,
+      "cash": 12.45
      },
      "limits": {
       "interest": 5,
@@ -7029,7 +7123,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 8884530249.357508,
+     "baseValue": 8841950490,
      "result": "pass"
     },
     "sp": {
@@ -7106,7 +7200,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -7131,7 +7225,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -7157,18 +7251,20 @@
     "receivables": 2365000000,
     "totalAssets": 35106000000,
     "shares": 354000000,
-    "marketCap": 20788028736.921497,
+    "marketCap": 22372800000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": null
+    "price": 63.2,
+    "prevClose": 63.52,
+    "priceAt": "2026-11-27T21:00:00.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.07,
-      "debt": 33.2,
-      "cash": 3.96
+      "debt": 30.85,
+      "cash": 3.68
      },
      "limits": {
       "interest": 5,
@@ -7181,7 +7277,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 20788028736.921497,
+     "baseValue": 22372800000,
      "result": "fail"
     },
     "sp": {
@@ -7258,7 +7354,7 @@
     "price history"
    ],
    "marketValueSources": [
-    "current value: Finnhub"
+    "current value: Finnhub price this morning × SEC shares"
    ],
    "heldBy": [],
    "ai": null,
@@ -7283,7 +7379,7 @@
     },
     {
      "asOf": "2026-10-03",
-     "checked": "2026-11-29",
+     "checked": "2026-11-30",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -7301,5 +7397,53 @@
   "WBD": "Not in the SEC's company list",
   "BUD": "Files under IFRS (foreign company), so its figures aren't in this format",
   "DEO": "No balance sheet in SEC data"
+ },
+ "quality": {
+  "checkedAt": "2026-11-30T09:20:24.188Z",
+  "checkedAtNewYork": "Nov 30, 2026, 4:20 AM",
+  "universe": 56,
+  "verified": 42,
+  "coveragePct": 75,
+  "fundAgreement": {
+   "pct": 92.9,
+   "compared": 42,
+   "funds": [
+    "SPUS",
+    "HLAL"
+   ],
+   "disagreements": [
+    {
+     "symbol": "PFE",
+     "ours": "not halal",
+     "funds": [
+      "HLAL"
+     ],
+     "reason": "HLAL holds it, but our screen says not halal."
+    },
+    {
+     "symbol": "HD",
+     "ours": "not halal",
+     "funds": [
+      "SPUS"
+     ],
+     "reason": "SPUS holds it, but our screen says not halal."
+    },
+    {
+     "symbol": "GOOGL",
+     "ours": "not halal",
+     "funds": [
+      "SPUS",
+      "HLAL"
+     ],
+     "reason": "SPUS and HLAL hold it, but our screen says not halal."
+    }
+   ]
+  },
+  "flags": [
+   "WMG: aaoifi debt ratio 13581401.79% is out of range.",
+   "WMG: aaoifi cash ratio 1700562.43% is out of range.",
+   "48 stocks have no 36-month price history, so the S&P and Dow Jones methods can't be completed for them. Adding a TWELVE_DATA_KEY secret fixes this.",
+   "Impermissible revenue (alcohol, music, gambling and so on) is still estimated. Adding an ANTHROPIC_API_KEY secret turns on the annual-report review."
+  ]
  }
 }
