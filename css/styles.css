@@ -439,6 +439,16 @@ td .sub { display: block; font-size: 11.5px; }
 .sc-name { font-weight: 500; color: var(--ink); }
 .sc-price { font-size: 13px; }
 
+/* ---------- Daily accuracy report ---------- */
+.quality { margin: 2px 0 14px; padding: 12px 0; border-block: 1px solid var(--line); }
+.q-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+.q-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.q-stats strong { font-size: 15px; font-weight: 600; }
+.q-details { margin-top: 10px; font-size: 13px; }
+.q-details summary { cursor: pointer; color: var(--doubtful-ink); font-weight: 500; }
+.q-details ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; color: var(--ink-2); }
+#incForm { max-width: 560px; }
+
 /* ---------- Settings ---------- */
 .skin-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .skin-pick button {

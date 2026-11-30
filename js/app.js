@@ -251,7 +251,7 @@
     hEl.className = `kpi-value ${halalPct == null ? "" : halalPct >= 99.5 ? "up" : halalPct >= 80 ? "warn" : "down"}`;
     $("#kpiHalalSub").textContent = halalPct == null ? "of portfolio value"
       : halalPct >= 99.5 ? "fully compliant portfolio" : "of value is in compliant stocks";
-    $("#zStockVal").textContent = money(value);
+    if ($("#zStockVal")) $("#zStockVal").textContent = money(value);
     return value;
   }
 
@@ -558,6 +558,7 @@
               <a href="${esc(sec.filingUrl)}" target="_blank" rel="noopener">View filing</a>${sec.stale ? " · last update failed, showing previous data" : ""}</p>
             ${sec.notes?.length ? `<p class="hint">${sec.notes.map(esc).join(" ")}</p>` : ""}
             <h3 class="mt">Shariah funds</h3>
+            ${(() => { const d = SEC.quality?.fundAgreement?.disagreements.find(x => x.symbol === sym); return d ? `<p class="purify">Check by hand: ${esc(d.reason)}</p>` : ""; })()}
             <p class="hint">${sec.heldBy?.length ? `<span class="pill sm halal">Held by ${sec.heldBy.map(esc).join(", ")}</span> ` : '<span class="pill sm doubtful">Not held by SPUS, HLAL or UMMA</span> '}
               ${Object.entries(SEC.funds || {}).map(([f, x]) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(f)}</a> holdings as of ${esc(x.asOf)}`).join(" · ") || "Fund holdings not loaded yet."}</p>
             ${sec.ai ? `
@@ -628,7 +629,29 @@
 
   // ---------------- Screener ----------------
   let screenFilter = "all";
+  /* The daily accuracy report from the market-open data check. */
+  function renderQuality() {
+    const box = $("#qualityBox"), q = SEC?.quality;
+    if (!box) return;
+    box.hidden = !q;
+    if (!q) return;
+    const fa = q.fundAgreement;
+    const nd = fa?.disagreements.length || 0, nf = q.flags.length;
+    const summary = [nd ? `${nd} disagreement${nd > 1 ? "s" : ""} to review` : "", nf ? `${nf} note${nf > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
+    box.innerHTML = `
+      <div class="q-stats">
+        <div><span class="kpi-label">Last checked</span><strong>${esc(q.checkedAtNewYork)} ET</strong></div>
+        <div><span class="kpi-label">Verified from filings</span><strong>${q.verified} of ${q.universe} <span class="muted">(${q.coveragePct}%)</span></strong></div>
+        <div><span class="kpi-label">Agreement with ${fa ? fa.funds.join(" / ") : "Shariah funds"}</span><strong class="${fa && fa.pct >= 95 ? "up" : "warn"}">${fa ? `${fa.pct}%` : "-"} <span class="muted">${fa ? `of ${fa.compared}` : ""}</span></strong></div>
+      </div>
+      ${summary ? `<details class="q-details"><summary>${summary}</summary><ul>
+        ${(fa?.disagreements || []).map(d => `<li><button class="link" data-sym="${esc(d.symbol)}"><strong>${esc(d.symbol)}</strong></button> ${esc(d.reason)}</li>`).join("")}
+        ${q.flags.map(f => `<li class="muted">${esc(f)}</li>`).join("")}</ul></details>` : ""}`;
+    $$("#qualityBox [data-sym]").forEach(b => b.addEventListener("click", () => openDetails(b.dataset.sym)));
+  }
+
   function renderScreener() {
+    renderQuality();
     const items = Object.keys(SHARIAH_DB).map(screening)
       .filter(s => screenFilter === "all" || s.status === screenFilter);
     $("#screenGrid").innerHTML = items.map(s => {
@@ -741,16 +764,21 @@
   }
 
   // ---------------- Zakat ----------------
+  // The Zakat calculator is parked for now: its markup is removed from the page, and this code
+  // stays dormant until it comes back. Saved Zakat figures remain in state.zakat.
   const zFields = ["zCash", "zGold", "zDebt", "zNisab"];
-  zFields.forEach(id => { if (state.zakat[id] != null) $(`#${id}`).value = state.zakat[id]; });
-  if (state.zakat.zStocks != null) $("#zStocks").checked = state.zakat.zStocks;
-  $("#zakatForm").addEventListener("input", () => {
-    zFields.forEach(id => state.zakat[id] = parseFloat($(`#${id}`).value) || 0);
-    state.zakat.zStocks = $("#zStocks").checked;
-    save(); renderZakat();
-  });
+  if ($("#zakatForm")) {
+    zFields.forEach(id => { if (state.zakat[id] != null) $(`#${id}`).value = state.zakat[id]; });
+    if (state.zakat.zStocks != null) $("#zStocks").checked = state.zakat.zStocks;
+    $("#zakatForm").addEventListener("input", () => {
+      zFields.forEach(id => state.zakat[id] = parseFloat($(`#${id}`).value) || 0);
+      state.zakat.zStocks = $("#zStocks").checked;
+      save(); renderZakat();
+    });
+  }
 
   function renderZakat() {
+    if (!$("#zakatForm")) return;
     const v = (id) => parseFloat($(`#${id}`).value) || 0;
     const stocks = $("#zStocks").checked ? computeRows().reduce((s, r) => s + (r.value ?? r.h.invested), 0) : 0;
     const wealth = Math.max(0, v("zCash") + v("zGold") + stocks - v("zDebt"));
@@ -1333,8 +1361,7 @@
     </tr>`).join("");
 
     const goldN = perGram("gold") * 85, silverN = perGram("silver") * 595;
-    $("#nGold").textContent = money(goldN);
-    $("#nSilver").textContent = money(silverN);
+    if ($("#nGold")) { $("#nGold").textContent = money(goldN); $("#nSilver").textContent = money(silverN); }
     $("#mSource").textContent = metalData.source === "twelve"
       ? `Live spot prices from Twelve Data · updated ${new Date(metalData.time).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`
       : `Simulated demo prices${metalData.error ? ` (${metalData.error})` : ""}. Add a free Twelve Data key in Settings for live gold and silver prices.`;
@@ -1343,14 +1370,15 @@
   function useNisab(kind) {
     const v = kind === "gold" ? perGram("gold") * 85 : perGram("silver") * 595;
     if (!v) return;
+    if (!$("#zNisab")) return;
     $("#zNisab").value = v.toFixed(2);
     $("#zakatForm").dispatchEvent(new Event("input"));
     toast(`Nisab set to ${money(v)} (${kind})`);
   }
-  $("#useGoldNisab").addEventListener("click", () => useNisab("gold"));
-  $("#useSilverNisab").addEventListener("click", () => useNisab("silver"));
-  $("#zUseGold").addEventListener("click", () => useNisab("gold"));
-  $("#zUseSilver").addEventListener("click", () => useNisab("silver"));
+  $("#useGoldNisab")?.addEventListener("click", () => useNisab("gold"));
+  $("#useSilverNisab")?.addEventListener("click", () => useNisab("silver"));
+  $("#zUseGold")?.addEventListener("click", () => useNisab("gold"));
+  $("#zUseSilver")?.addEventListener("click", () => useNisab("silver"));
 
   // ---------------- Settings ----------------
   let savedKey = "";

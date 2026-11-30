@@ -15,7 +15,9 @@
  *     from impermissible activities with quotes. Cached per filing, so it only runs
  *     when a company files a new annual report.
  *
- * Runs nightly from .github/workflows/shariah-data.yml.
+ * Runs every weekday just after the US market opens (9:35 AM New York time) from
+ * .github/workflows/shariah-data.yml, so market values use that morning's prices,
+ * and finishes with an accuracy report (data.quality).
  *
  * Env:   SEC_USER_AGENT     "Name email" the SEC asks automated clients to send
  *        FINNHUB_KEY        optional, current market value
@@ -238,11 +240,20 @@ function sharesAt(hist, date) {
   return v;
 }
 async function marketValues(sym, f) {
-  const out = { marketCap: null, avg24: null, avg36: null, price: null, sources: [] };
+  const out = { marketCap: null, avg24: null, avg36: null, price: null, prevClose: null, priceAt: null, sources: [] };
   if (FINNHUB_KEY) {
     try {
-      const p = await getJSON(`https://finnhub.io/api/v1/stock/profile2?symbol=${encodeURIComponent(sym)}&token=${FINNHUB_KEY}`);
-      if (p?.marketCapitalization) { out.marketCap = p.marketCapitalization * 1e6; out.sources.push("current value: Finnhub"); }
+      await sleep(1100);
+      const q = await getJSON(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${FINNHUB_KEY}`);
+      if (q?.c > 0) {
+        out.price = q.c; out.prevClose = q.pc || null; out.priceAt = q.t ? new Date(q.t * 1000).toISOString() : new Date().toISOString();
+        if (f.shares) { out.marketCap = q.c * f.shares; out.sources.push("current value: Finnhub price this morning × SEC shares"); }
+      }
+      if (!out.marketCap) {
+        await sleep(1100);
+        const p = await getJSON(`https://finnhub.io/api/v1/stock/profile2?symbol=${encodeURIComponent(sym)}&token=${FINNHUB_KEY}`);
+        if (p?.marketCapitalization) { out.marketCap = p.marketCapitalization * 1e6; out.sources.push("current value: Finnhub"); }
+      }
     } catch {}
   }
   const hist = await monthlyCloses(sym);
@@ -250,7 +261,7 @@ async function marketValues(sym, f) {
     const caps = hist.rows.map(([d, c]) => c * sharesAt(f.shareHist, d)).filter(v => v > 0);
     const avg = (n) => caps.length >= n ? caps.slice(-n).reduce((s, v) => s + v, 0) / n : null;
     out.avg24 = avg(24); out.avg36 = avg(36);
-    out.price = hist.rows.at(-1)[1];
+    if (out.price == null) out.price = hist.rows.at(-1)[1];
     if (!out.marketCap && f.shares) { out.marketCap = out.price * f.shares; out.sources.push(`current value: ${hist.source} close × SEC shares`); }
     out.sources.push(`averages: ${hist.source} monthly closes × SEC share counts`);
   }
@@ -394,6 +405,67 @@ async function aiReview(sym, name, cik, previous) {
   return { ...response.parsed_output, accn, url, reviewed: new Date().toISOString().slice(0, 10), model: response.model };
 }
 
+// ---------- Accuracy report ----------
+/*
+ * How far to trust today's results:
+ *  - coverage: stocks with complete filing data under every method that has its inputs
+ *  - fund agreement: our verdict vs whether a professionally screened Shariah fund (SPUS, HLAL) holds the stock
+ *  - freshness and sanity checks on the inputs
+ * Disagreements are listed so they can be reviewed by hand; they are where errors are most likely.
+ */
+function qualityReport(db, stocks, skipped, funds) {
+  const flags = [];
+  const today = Date.now();
+  const entries = Object.entries(stocks).filter(([, e]) => e.methods);
+  const complete = entries.filter(([, e]) => e.methods.aaoifi?.result !== "incomplete");
+
+  const compared = [], disagreements = [];
+  const fundsLoaded = ["SPUS", "HLAL"].filter(f => funds[f]);
+  for (const [sym, e] of entries) {
+    if (!fundsLoaded.length) break;
+    // The same verdict the app shows by default: business screen + AAOIFI financial screen
+    const business = db[sym]?.status;
+    const m = e.methods.aaoifi;
+    if (!m || m.result === "incomplete" || !business) continue;
+    const ours = business === "halal" && m.result === "pass" ? "halal" : "not halal";
+    const held = (e.heldBy || []).filter(f => fundsLoaded.includes(f));
+    const fundsSay = held.length ? "halal" : "not held";
+    compared.push(sym);
+    if ((ours === "halal") !== (fundsSay === "halal")) {
+      disagreements.push({ symbol: sym, ours, funds: held.length ? held : [],
+        reason: ours === "halal" ? "We screen it halal, but neither SPUS nor HLAL holds it." : `${held.join(" and ")} hold${held.length > 1 ? "" : "s"} it, but our screen says not halal.` });
+    }
+  }
+
+  for (const [sym, e] of entries) {
+    if (e.asOf && (today - new Date(e.asOf)) / 864e5 > 460) flags.push(`${sym}: latest filing data is from ${e.asOf}, more than 15 months old.`);
+    for (const [k, m] of Object.entries(e.methods)) {
+      for (const [r, v] of Object.entries(m.ratios)) if (v != null && (v < 0 || v > 10000)) flags.push(`${sym}: ${k} ${r} ratio ${v}% is out of range.`);
+    }
+  }
+  for (const [f, x] of Object.entries(funds)) {
+    if (x.asOf && (today - new Date(x.asOf)) / 864e5 > 120) flags.push(`${f} holdings are from ${x.asOf}, more than 4 months old.`);
+  }
+  for (const f of ["SPUS", "HLAL", "UMMA"]) if (!funds[f]) flags.push(`${f} holdings could not be loaded today.`);
+  const missingPrices = entries.filter(([, e]) => !e.values?.avgMarketCap36).length;
+  if (missingPrices) flags.push(`${missingPrices} stocks have no 36-month price history, so the S&P and Dow Jones methods can't be completed for them. Adding a TWELVE_DATA_KEY secret fixes this.`);
+  if (!entries.some(([, e]) => e.ai)) flags.push("Impermissible revenue (alcohol, music, gambling and so on) is still estimated. Adding an ANTHROPIC_API_KEY secret turns on the annual-report review.");
+
+  const universe = Object.keys(stocks).length + Object.keys(skipped).length;
+  return {
+    checkedAt: new Date().toISOString(),
+    checkedAtNewYork: new Date().toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }),
+    universe,
+    verified: complete.length,
+    coveragePct: universe ? Math.round((complete.length / universe) * 1000) / 10 : 0,
+    fundAgreement: compared.length ? {
+      pct: Math.round(((compared.length - disagreements.length) / compared.length) * 1000) / 10,
+      compared: compared.length, funds: fundsLoaded, disagreements,
+    } : null,
+    flags,
+  };
+}
+
 // ---------- Main ----------
 async function main() {
   const db = await loadDb();
@@ -435,7 +507,8 @@ async function main() {
         asOf: f.asOf, revenueYearEnd: f.revenueYearEnd, form: f.form, filed: f.filed,
         filingUrl: `https://www.sec.gov/Archives/edgar/data/${cik}/${f.accn.replace(/-/g, "")}/`,
         values: { revenue: f.revenue, interestIncome: f.interestIncome, debt: f.debt, cashAndSecurities: f.cash, receivables: f.receivables,
-          totalAssets: f.assets, shares: f.shares, marketCap: mv.marketCap, avgMarketCap24: mv.avg24, avgMarketCap36: mv.avg36, price: mv.price },
+          totalAssets: f.assets, shares: f.shares, marketCap: mv.marketCap, avgMarketCap24: mv.avg24, avgMarketCap36: mv.avg36,
+          price: mv.price, prevClose: mv.prevClose, priceAt: mv.priceAt },
         interestBasis: f.interestBasis,
         methods,
         missing: f.missing,
@@ -465,9 +538,15 @@ async function main() {
     methods: Object.fromEntries(Object.entries(METHODS).map(([k, m]) => [k, { name: m.name, baseLabel: m.baseLabel, limits: m.limits }])),
     funds: Object.fromEntries(Object.entries(funds).map(([k, f]) => [k, { asOf: f.asOf, filed: f.filed, url: f.url, count: f.count }])),
     stocks, skipped,
+    quality: qualityReport(db, stocks, skipped, funds),
   };
   await writeFile(OUT, JSON.stringify(out, null, 1) + "\n");
   console.log(`\nWrote ${Object.keys(stocks).length} stocks, skipped ${Object.keys(skipped).length}${aiErrors ? `, ${aiErrors} 10-K reviews failed` : ""}.`);
+  const q = out.quality;
+  console.log(`Accuracy check: ${q.verified}/${q.universe} verified from filings (${q.coveragePct}%)` +
+    (q.fundAgreement ? `, ${q.fundAgreement.pct}% agreement with ${q.fundAgreement.funds.join("/")} over ${q.fundAgreement.compared} stocks` : ""));
+  for (const d of q.fundAgreement?.disagreements || []) console.log(`  disagree ${d.symbol}: ${d.reason}`);
+  for (const f of q.flags) console.log(`  flag: ${f}`);
   for (const [s, why] of Object.entries(skipped)) console.log(`  skipped ${s}: ${why}`);
   if (!Object.keys(stocks).length) process.exit(1);
 }

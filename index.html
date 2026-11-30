@@ -38,7 +38,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l-3-7H7z"/><path d="M8.5 11l2-5h3l2 5"/></svg><span>Gold &amp; Silver</span>
         </button>
         <button role="tab" class="tab" data-tab="income" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg><span>Income &amp; Zakat</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg><span>Income</span>
         </button>
         <button role="tab" class="tab" data-tab="settings" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span>
@@ -206,13 +206,14 @@
             <div class="card-head">
               <div>
                 <h2>Shariah screener</h2>
-                <p class="card-sub">Every stock is checked against its filings and Shariah fund holdings each night.</p>
+                <p class="card-sub">Rechecked every weekday at 9:35 AM New York time, just after the market opens, against filings, that morning's prices and Shariah fund holdings.</p>
               </div>
               <form id="screenForm" class="form inline screen-search" autocomplete="off">
                 <input id="sSymbol" placeholder="Ticker, e.g. NVDA" list="tickerList" required>
                 <button class="btn primary" type="submit">Check</button>
               </form>
             </div>
+            <div class="quality" id="qualityBox" hidden></div>
             <div class="filters" id="screenFilters" role="group" aria-label="Filter by status">
               <button class="active" data-f="all">All</button>
               <button data-f="halal">Halal</button>
@@ -250,8 +251,7 @@
             <p class="hint" id="mSource"></p>
           </div>
 
-          <div class="grid-2">
-            <div class="card">
+          <div class="card">
               <h2 id="mTableTitle">Gold price by karat</h2>
               <div class="table-scroll">
                 <table class="holdings">
@@ -260,19 +260,6 @@
                 </table>
               </div>
               <p class="hint">Spot price multiplied by purity. Jewellers add making charges on top.</p>
-            </div>
-            <div class="card">
-              <h2>Nisab today</h2>
-              <div class="nisab">
-                <div><span class="kpi-label">Gold · 85g of 24k</span><span class="big" id="nGold">-</span></div>
-                <div><span class="kpi-label">Silver · 595g</span><span class="big" id="nSilver">-</span></div>
-              </div>
-              <p class="hint">Many scholars use the silver nisab, since it is lower and benefits more people in need. Others use gold.</p>
-              <div class="btn-row">
-                <button class="btn" id="useGoldNisab">Use gold nisab for Zakat</button>
-                <button class="btn" id="useSilverNisab">Use silver nisab for Zakat</button>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -285,8 +272,7 @@
             <div class="kpi"><span class="kpi-label">To purify</span><span class="kpi-value" id="incPurify">$0.00</span><span class="kpi-sub" id="incPurifySub">impermissible share of dividends</span></div>
           </div>
 
-          <div class="grid-2">
-            <div class="card">
+          <div class="card">
               <h2>Log income</h2>
               <form id="incForm" class="form" autocomplete="off">
                 <div class="row">
@@ -313,39 +299,6 @@
                 </div>
                 <button type="submit" class="btn primary">Add income</button>
               </form>
-            </div>
-
-            <div class="card">
-              <h2>Zakat calculator</h2>
-              <form id="zakatForm" class="form" autocomplete="off">
-                <div class="row">
-                  <label>Cash &amp; savings ($)
-                    <input id="zCash" type="number" min="0" step="0.01" value="0">
-                  </label>
-                  <label>Gold &amp; silver ($)
-                    <input id="zGold" type="number" min="0" step="0.01" value="0">
-                  </label>
-                </div>
-                <div class="row">
-                  <label>Debts due now ($)
-                    <input id="zDebt" type="number" min="0" step="0.01" value="0">
-                  </label>
-                  <label>Nisab ($)
-                    <input id="zNisab" type="number" min="0" step="0.01" value="6000" title="Value of 85g of gold (or 595g of silver) today">
-                  </label>
-                </div>
-                <div class="btn-row">
-                  <button type="button" class="btn sm" id="zUseGold">Gold nisab: <span id="zGoldN">-</span></button>
-                  <button type="button" class="btn sm" id="zUseSilver">Silver nisab: <span id="zSilverN">-</span></button>
-                </div>
-                <label class="check"><input type="checkbox" id="zStocks" checked> Include portfolio value (<span id="zStockVal">$0.00</span>)</label>
-              </form>
-              <div class="zakat-result">
-                <div><span class="kpi-label">Zakatable wealth</span><span id="zWealth" class="big">$0.00</span></div>
-                <div><span class="kpi-label">Zakat due (2.5%)</span><span id="zDue" class="big accent">$0.00</span></div>
-              </div>
-              <p class="hint" id="zNote">Set nisab to today's value of 85g of gold. Zakat applies once wealth above nisab has been held for one lunar year.</p>
-            </div>
           </div>
 
           <div class="card">
@@ -425,7 +378,7 @@
             <h2>How it works</h2>
             <ul class="plain">
               <li><strong>Prices</strong> stream live from Finnhub while the app is open; gold and silver refresh every 10 minutes.</li>
-              <li><strong>Screening</strong> runs every night from SEC filings, under the method you choose, and checks SPUS, HLAL and UMMA holdings.</li>
+              <li><strong>Screening</strong> reruns every weekday at 9:35 AM New York time from SEC filings and that morning's prices, under the method you choose, and checks SPUS, HLAL and UMMA holdings. An accuracy report on the Screener page lists anything to review.</li>
               <li><strong>Purification:</strong> for compliant stocks with a small impermissible share, give that percentage of dividends to charity.</li>
             </ul>
             <p class="hint">Guidance only, not a fatwa. Confirm with a qualified scholar or a dedicated screener. You can override any stock's status from its page.</p>

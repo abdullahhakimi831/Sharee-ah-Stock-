@@ -20,11 +20,13 @@ A Shariah-compliant investment and income dashboard. It runs entirely in the bro
 
 ## Strict Shariah screening (updates itself)
 
-`.github/workflows/shariah-data.yml` runs every night on GitHub's servers and writes `data/shariah-ratios.json` with `scripts/build-shariah-data.mjs`:
+`.github/workflows/shariah-data.yml` runs every weekday at 9:35 AM New York time, just after the US market opens, and writes `data/shariah-ratios.json` with `scripts/build-shariah-data.mjs`:
 
+- **Market values from that morning's prices** (Finnhub price × SEC share count), so the ratios reflect the day's market.
 - **Financial screens from SEC filings** under four published methods: AAOIFI (debt and cash under 30% of current market value), S&P Shariah (33% of the 36-month average market value, receivables 49%), Dow Jones Islamic (33% of the 24-month average, receivables included) and MSCI Islamic (33.33% of total assets). Interest income is kept separate from dividends where the filing allows.
 - **Missing data is never counted as zero.** A stock with a missing figure is shown as unverified (gold), and a ratio within 2 points of a limit as borderline (gold).
 - **Shariah fund confirmation** from the latest SEC N-PORT holdings of SPUS, HLAL and UMMA.
+- **Accuracy report** after every run: how many stocks are fully verified from filings, how often our verdict agrees with SPUS and HLAL, each disagreement to review by hand, and stale or out-of-range inputs. It appears at the top of the Screener page.
 - **Annual report review (optional):** with an `ANTHROPIC_API_KEY` secret, Claude reads each company's latest 10-K and lists revenue from alcohol, gambling, music and other impermissible activities, with quotes. It runs only when a company files a new 10-K.
 
 Choose the method in Settings → Screening method (AAOIFI, the strictest, by default). Settings can also add capital gains to the purification amount.
