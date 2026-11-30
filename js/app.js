@@ -273,15 +273,16 @@
       })).sort((a, b) => order[a.status] - order[b.status] || b.value - a.value);
     }
     segs.forEach(s => s.detail = money(s.value));
-    Charts.donut($("#allocChart"), segs, {
-      center: money(total), sub: rows.length ? `${rows.length} holding${rows.length > 1 ? "s" : ""}` : "No holdings",
-      ariaLabel: "Portfolio allocation",
-    });
+    const box = $("#allocChart");
+    box.innerHTML = `<div class="alloc-head"><span class="alloc-total">${money(total)}</span>
+      <span class="muted">${rows.length ? `${rows.length} holding${rows.length > 1 ? "s" : ""}` : "No holdings"}</span></div><div class="alloc-bar"></div>`;
+    Charts.stackBar($(".alloc-bar", box), segs, { ariaLabel: "Portfolio allocation" });
+    const top = Math.max(...segs.map(s => s.value), 1);
     $("#allocLegend").innerHTML = segs.map(s => `
       <li ${s.sym ? `data-sym="${esc(s.sym)}" tabindex="0"` : ""}>
-        <span class="swatch" style="background:${s.color}"></span>
-        <span class="lg-label">${esc(s.short || s.label)}</span>
         <span class="dot ${s.status}" title="${STATUS_LABEL[s.status]}"></span>
+        <span class="lg-label">${esc(s.short || s.label)}</span>
+        <span class="lg-bar"><i style="width:${(s.value / top) * 100}%;background:${s.color}"></i></span>
         <span class="lg-val">${total ? ((s.value / total) * 100).toFixed(1) : 0}%</span>
       </li>`).join("");
     $$("#allocLegend li[data-sym]").forEach(li => li.addEventListener("click", () => openDetails(li.dataset.sym)));
@@ -501,8 +502,9 @@
         <div>
           <h3>What the company earns from</h3>
           ${segs.length ? `
-            <div class="donut-wrap compact">
-              <div id="revChart" class="chart sm"></div>
+            <div class="rev">
+              <div class="rev-head"><span class="alloc-total">${imp != null ? `${(100 - imp).toFixed(1)}%` : "-"}</span><span class="muted">permissible</span></div>
+              <div id="revChart"></div>
               <ul class="legend">${segs.map(s => `
                 <li><span class="swatch" style="background:${s.color}"></span>
                 <span class="lg-label">${esc(s.label)}</span>
@@ -602,9 +604,7 @@
       drawPrice();
     }));
 
-    if (segs.length) Charts.donut($("#revChart"), segs, {
-      size: 200, center: imp != null ? `${(100 - imp).toFixed(1)}%` : "", sub: "permissible", ariaLabel: `${sym} revenue breakdown`,
-    });
+    if (segs.length) Charts.stackBar($("#revChart"), segs.map(x => ({ ...x, detail: `${x.detail}` })), { ariaLabel: `${sym} revenue breakdown` });
     $$("#mMethod button").forEach(b => b.addEventListener("click", () => setMethod(b.dataset.m, sym)));
     $("#mOverride").addEventListener("change", (e) => {
       if (e.target.value) state.overrides[sym] = e.target.value; else delete state.overrides[sym];
@@ -1279,11 +1279,24 @@
     return ((last[1] - ref[1]) / ref[1]) * 100;
   }
 
+  /* A purity's colour: the pure metal at 24k / 999, fading toward a pale alloy as purity drops. */
+  function mixHex(a, b, t) {
+    const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const A = rgb(a), B = rgb(b);
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+  function purityColor(metal, f) {
+    const lo = metal === "gold" ? 0.417 : 0.8;
+    // Curved so neighbouring high karats (24k, 22k, 21k) still step apart visibly
+    const t = Math.pow(Math.max(0, Math.min(1, (f - lo) / (1 - lo))), metal === "gold" ? 2.2 : 1.4);
+    return mixHex(css(`--${metal}-alloy`), css(`--${metal}-pure`), t);
+  }
+
   function renderMetals() {
     syncToggle("mMetal", "m", metal); syncToggle("mUnit", "u", unit); syncToggle("mRange", "r", mRange);
     if (!metalData) return;
     const u = UNITS[unit];
-    const ramp = list(metal === "gold" ? "--ramp-gold" : "--ramp-silver");
+    const color = (p) => purityColor(metal, p.f);
     const g = metalData.gold, sv = metalData.silver;
 
     $("#mGold").textContent = money(perGram("gold") * u.f);
@@ -1297,22 +1310,22 @@
     const purities = PURITY[metal];
     $("#mKarats").innerHTML = purities.map((p, i) => {
       const on = shown[metal].includes(p.k);
-      return `<button class="chip ${on ? "active" : ""}" data-k="${esc(p.k)}" aria-pressed="${on}"><i style="background:${ramp[i % ramp.length]}"></i>${esc(p.k)}${metal === "silver" && p.k !== p.mark ? ` ${p.mark}` : ""}</button>`;
+      return `<button class="chip ${on ? "active" : ""}" data-k="${esc(p.k)}" aria-pressed="${on}"><i style="background:${color(p)}"></i>${esc(p.k)}${metal === "silver" && p.k !== p.mark ? ` ${p.mark}` : ""}</button>`;
     }).join("");
 
     const pts = metalData[metal];
     const cut = isoDaysAgo(+mRange);
     const inRange = pts.filter(p => p[0] >= cut);
     Charts.line($("#mChart"), purities.map((p, i) => ({ p, i })).filter(({ p }) => shown[metal].includes(p.k)).map(({ p, i }) => ({
-      label: `${p.k}${metal === "silver" && p.k !== p.mark ? " " + p.mark : ""}`, color: ramp[i % ramp.length],
+      label: `${p.k}${metal === "silver" && p.k !== p.mark ? " " + p.mark : ""}`, color: color(p),
       points: inRange.map(([d, v]) => [d, v * p.f * u.f]),
-    })), { format: v => money(v), axisFormat: v => money(v).replace(/\.00$/, ""), ariaLabel: `${metal} price per ${u.name}` });
+    })), { format: v => money(v), axisFormat: v => money(v).replace(/\.00$/, ""), ariaLabel: `${metal} price per ${u.name}`, sharp: true, endValue: true });
 
     $("#mTableTitle").textContent = metal === "gold" ? "Gold price by karat" : "Silver price by purity";
     $("#mUnitHead").textContent = `Per ${u.name}`;
     const d1 = change(pts, 1), y1 = change(pts, 365);
     $("#mTable").innerHTML = purities.map((p, i) => `<tr data-k="${esc(p.k)}" class="clickable ${shown[metal].includes(p.k) ? "on" : ""}">
-      <td class="nowrap"><span class="swatch" style="background:${ramp[i % ramp.length]}"></span> <strong>${esc(p.k)}</strong></td>
+      <td class="nowrap"><span class="swatch" style="background:${color(p)}"></span> <strong>${esc(p.k)}</strong></td>
       <td class="muted nowrap">${p.mark} · ${(p.f * 100).toFixed(1)}%</td>
       <td class="num"><strong>${money(perGram(metal) * p.f * u.f)}</strong></td>
       <td class="num ${trend(d1)}">${pct(d1)}</td>

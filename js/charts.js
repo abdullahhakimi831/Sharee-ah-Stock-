@@ -1,8 +1,5 @@
 /*
- * Minimal SVG donut chart with a hover tooltip. No dependencies.
- *
- * donut(container, segments, { center, sub, size })
- *   segments: [{ label, value, color, detail }]
+ * Small SVG and HTML charts with hover tooltips. No dependencies.
  */
 const Charts = (() => {
   const SVG = "http://www.w3.org/2000/svg";
@@ -15,88 +12,6 @@ const Charts = (() => {
     tip.setAttribute("role", "tooltip");
     document.body.appendChild(tip);
     return tip;
-  }
-
-  function arcPath(cx, cy, rOuter, rInner, a0, a1) {
-    const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-    const large = a1 - a0 > Math.PI ? 1 : 0;
-    const [x0, y0] = p(rOuter, a0), [x1, y1] = p(rOuter, a1);
-    const [x2, y2] = p(rInner, a1), [x3, y3] = p(rInner, a0);
-    return `M${x0},${y0} A${rOuter},${rOuter} 0 ${large} 1 ${x1},${y1} L${x2},${y2} A${rInner},${rInner} 0 ${large} 0 ${x3},${y3} Z`;
-  }
-
-  function donut(container, segments, opts = {}) {
-    const size = opts.size || 240;
-    const cx = size / 2, cy = size / 2;
-    const rOuter = size / 2 - 4, rInner = rOuter * 0.68;
-    const total = segments.reduce((s, d) => s + Math.max(0, d.value), 0);
-
-    container.innerHTML = "";
-    const svg = document.createElementNS(SVG, "svg");
-    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
-    svg.setAttribute("class", "donut");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", opts.ariaLabel || "Donut chart");
-
-    if (!total) {
-      const ring = document.createElementNS(SVG, "circle");
-      ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
-      ring.setAttribute("r", (rOuter + rInner) / 2);
-      ring.setAttribute("class", "donut-empty");
-      ring.setAttribute("stroke-width", rOuter - rInner);
-      svg.appendChild(ring);
-    } else {
-      const shown = segments.filter(d => d.value > 0);
-      // 2px surface gap between segments, expressed as an angle at mid radius
-      const gap = shown.length > 1 ? 2 / ((rOuter + rInner) / 2) : 0;
-      let a = -Math.PI / 2;
-      shown.forEach(d => {
-        const sweep = (d.value / total) * Math.PI * 2;
-        let a0 = a + gap / 2, a1 = a + sweep - gap / 2;
-        if (shown.length === 1) { a0 = a; a1 = a + Math.PI * 2 - 0.0001; }
-        const path = document.createElementNS(SVG, "path");
-        path.setAttribute("d", arcPath(cx, cy, rOuter, rInner, a0, Math.max(a0 + 0.001, a1)));
-        path.setAttribute("fill", d.color);
-        path.setAttribute("class", "donut-seg");
-        path.setAttribute("tabindex", "0");
-        const pct = ((d.value / total) * 100).toFixed(1);
-        path.setAttribute("aria-label", `${d.label}: ${pct}%`);
-        const show = (ev) => {
-          const t = tooltip();
-          t.innerHTML = `<strong>${escapeHtml(d.label)}</strong><span>${pct}%${d.detail ? " · " + escapeHtml(d.detail) : ""}</span>`;
-          t.classList.add("show");
-          const rect = ev.currentTarget.getBoundingClientRect();
-          const x = ev.clientX ?? rect.left + rect.width / 2;
-          const y = ev.clientY ?? rect.top;
-          t.style.left = `${Math.min(window.innerWidth - t.offsetWidth - 8, x + 12)}px`;
-          t.style.top = `${y + 12}px`;
-          svg.querySelectorAll(".donut-seg").forEach(s => s.classList.toggle("dim", s !== path));
-        };
-        const hide = () => {
-          tooltip().classList.remove("show");
-          svg.querySelectorAll(".donut-seg").forEach(s => s.classList.remove("dim"));
-        };
-        path.addEventListener("mousemove", show);
-        path.addEventListener("focus", show);
-        path.addEventListener("mouseleave", hide);
-        path.addEventListener("blur", hide);
-        svg.appendChild(path);
-        a += sweep;
-      });
-    }
-
-    const label = (text, y, cls) => {
-      const t = document.createElementNS(SVG, "text");
-      t.setAttribute("x", cx); t.setAttribute("y", y);
-      t.setAttribute("text-anchor", "middle");
-      t.setAttribute("class", cls);
-      t.textContent = text;
-      svg.appendChild(t);
-    };
-    if (opts.center) label(opts.center, cy + (opts.sub ? 2 : 8), "donut-center");
-    if (opts.sub) label(opts.sub, cy + 24, "donut-sub");
-
-    container.appendChild(svg);
   }
 
   /*
@@ -133,7 +48,7 @@ const Charts = (() => {
     let labels = ticks.map(v => opts.axisFormat ? opts.axisFormat(v) : fmt(v));
     if (new Set(labels).size < labels.length) labels = ticks.map(v => fmt(v).replace(/\.00$/, ""));
     const widest = Math.max(...labels.map(l => l.length));
-    const m = { l: Math.max(narrow ? 44 : 60, widest * 6.6 + 14), r: endLabels ? 74 : 12, t: 14, b: 28 };
+    const m = { l: Math.max(narrow ? 44 : 60, widest * 6.6 + 14), r: endLabels ? (opts.endValue ? 124 : 74) : 12, t: 14, b: 28 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const x = (d) => m.l + (t1 === t0 ? iw / 2 : ((t(d) - t0) / (t1 - t0)) * iw);
     const y = (v) => m.t + ih - ((v - lo) / (hi - lo)) * ih;
@@ -178,9 +93,14 @@ const Charts = (() => {
         defs.appendChild(g);
         svg.appendChild(el("path", { d: `${dPath}L${pts[pts.length - 1][0]},${m.t + ih}L${pts[0][0]},${m.t + ih}Z`, fill: `url(#${id})` }));
       }
-      svg.appendChild(el("path", { d: dPath, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dashed ? "5 5" : "none" }));
+      // "sharp" draws thin, mitred lines for dense price series such as metals
+      svg.appendChild(el("path", { d: dPath, fill: "none", stroke: s.color, "stroke-width": opts.sharp ? 1.5 : 2,
+        "stroke-linejoin": opts.sharp ? "miter" : "round", "stroke-linecap": opts.sharp ? "butt" : "round",
+        "shape-rendering": "geometricPrecision", "stroke-dasharray": s.dashed ? "5 5" : "none" }));
       const last = pts[pts.length - 1];
-      if (!s.dashed) svg.appendChild(el("circle", { cx: last[0], cy: last[1], r: 4, fill: s.color, class: "end-dot" }));
+      if (!s.dashed) svg.appendChild(opts.sharp
+        ? el("rect", { x: last[0] - 3, y: last[1] - 3, width: 6, height: 6, fill: s.color, class: "end-dot" })
+        : el("circle", { cx: last[0], cy: last[1], r: 4, fill: s.color, class: "end-dot" }));
     });
     // Direct end labels, nudged apart so they don't collide
     if (endLabels) {
@@ -188,7 +108,7 @@ const Charts = (() => {
       for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
       labs.forEach(({ s, y: ly }) => {
         const tx = el("text", { x: m.l + iw + 8, y: ly + 4, class: "end-label" });
-        tx.textContent = s.short || s.label;
+        tx.textContent = opts.endValue ? `${s.short || s.label}  ${fmt(s.points[s.points.length - 1][1])}` : (s.short || s.label);
         svg.appendChild(tx);
       });
     }
@@ -238,6 +158,43 @@ const Charts = (() => {
     container.appendChild(svg);
   }
 
+  /*
+   * Horizontal stacked bar: one segment per part of a whole.
+   * segments: [{ label, value, color, detail }]
+   */
+  function stackBar(container, segments, opts = {}) {
+    const total = segments.reduce((t, d) => t + Math.max(0, d.value), 0);
+    container.innerHTML = "";
+    const bar = document.createElement("div");
+    bar.className = "stack-bar";
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", opts.ariaLabel || "Breakdown");
+    if (!total) { bar.classList.add("empty"); container.appendChild(bar); return; }
+    segments.filter(d => d.value > 0).forEach(d => {
+      const seg = document.createElement("span");
+      const pct = (d.value / total) * 100;
+      seg.style.width = `${pct}%`;
+      seg.style.background = d.color;
+      seg.tabIndex = 0;
+      seg.setAttribute("aria-label", `${d.label}: ${pct.toFixed(1)}%`);
+      const show = (ev) => {
+        const t = tooltip();
+        t.innerHTML = `<strong>${escapeHtml(d.label)}</strong><span>${pct.toFixed(1)}%${d.detail ? " · " + escapeHtml(d.detail) : ""}</span>`;
+        t.classList.add("show");
+        const r = seg.getBoundingClientRect();
+        const x = ev.clientX ?? r.left + r.width / 2;
+        t.style.left = `${Math.max(8, Math.min(window.innerWidth - t.offsetWidth - 8, x - t.offsetWidth / 2))}px`;
+        t.style.top = `${r.bottom + 8}px`;
+        bar.classList.add("hovering"); seg.classList.add("on");
+      };
+      const hide = () => { tooltip().classList.remove("show"); bar.classList.remove("hovering"); seg.classList.remove("on"); };
+      seg.addEventListener("mousemove", show); seg.addEventListener("focus", show);
+      seg.addEventListener("mouseleave", hide); seg.addEventListener("blur", hide);
+      bar.appendChild(seg);
+    });
+    container.appendChild(bar);
+  }
+
   function niceTicks(lo, hi, n) {
     const span = hi - lo;
     const step0 = span / n;
@@ -259,5 +216,5 @@ const Charts = (() => {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  return { donut, line, escapeHtml };
+  return { line, stackBar, escapeHtml };
 })();
