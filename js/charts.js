@@ -173,7 +173,7 @@ const Charts = (() => {
       if (s.area) {
         const id = `g${Math.random().toString(36).slice(2)}`;
         const g = el("linearGradient", { id, x1: 0, x2: 0, y1: 0, y2: 1 });
-        g.appendChild(el("stop", { offset: "0%", "stop-color": s.color, "stop-opacity": 0.22 }));
+        g.appendChild(el("stop", { offset: "0%", "stop-color": s.color, "stop-opacity": 0.09 }));
         g.appendChild(el("stop", { offset: "100%", "stop-color": s.color, "stop-opacity": 0 }));
         defs.appendChild(g);
         svg.appendChild(el("path", { d: `${dPath}L${pts[pts.length - 1][0]},${m.t + ih}L${pts[0][0]},${m.t + ih}Z`, fill: `url(#${id})` }));

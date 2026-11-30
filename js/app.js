@@ -17,6 +17,7 @@
     get ink() { return css("--ink-2"); },
     get muted() { return css("--muted"); },
   };
+  const TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>';
   const STATUS_LABEL = { halal: "Halal", doubtful: "Doubtful", haram: "Not compliant" };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -202,7 +203,8 @@
   PriceFeed.onStatus(({ mode, text }) => {
     const el = $("#feedStatus");
     el.className = `feed-status ${mode}`;
-    $(".text", el).textContent = text;
+    $(".text", el).textContent = { live: "Live", demo: "Demo prices", connecting: "Connecting", error: "Price error" }[mode] || text;
+    el.title = text;
   });
 
   // ---------------- Portfolio ----------------
@@ -296,7 +298,7 @@
       const w = total ? ((r.value ?? r.h.invested) / total) * 100 : 0;
       const flash = r.q && Date.now() - r.q.time < 1200 ? (r.q.direction > 0 ? "flash-up" : r.q.direction < 0 ? "flash-down" : "") : "";
       return `<tr class="row-${st}" data-sym="${esc(r.h.symbol)}">
-        <td><button class="link sym" data-act="details"><strong>${esc(r.h.symbol)}</strong><span>${esc(r.scr.name)}</span></button>${r.h.example ? '<span class="tag">Example</span>' : ""}</td>
+        <td><button class="link sym" data-act="details"><strong>${esc(r.h.symbol)}</strong><span>${esc(r.scr.name)}</span></button></td>
         <td><span class="pill ${st}">${STATUS_LABEL[st]}</span></td>
         <td class="num ${flash}">${r.price != null ? money(r.price) : '<span class="muted">loading…</span>'}</td>
         <td class="num ${trend(r.q?.change)}">${r.q ? pct(r.q.changePct) : "-"}</td>
@@ -305,7 +307,7 @@
         <td class="num">${money(r.value)}</td>
         <td class="num ${trend(r.pl)}">${money(r.pl, true)}<span class="sub">${r.pl != null ? pct((r.pl / r.h.invested) * 100) : ""}</span></td>
         <td class="num">${w.toFixed(1)}%</td>
-        <td class="actions"><button class="btn sm sell-btn" data-act="sell">Sell</button><button class="icon-btn" data-act="remove" title="Remove ${esc(r.h.symbol)}" aria-label="Remove ${esc(r.h.symbol)}">🗑</button></td>
+        <td class="actions"><button class="btn sm sell-btn" data-act="sell">Sell</button><button class="icon-btn" data-act="remove" title="Remove ${esc(r.h.symbol)}" aria-label="Remove ${esc(r.h.symbol)}">${TRASH}</button></td>
       </tr>`;
     }).join("");
   }
@@ -633,9 +635,10 @@
       const imp = impermissiblePct(s);
       return `<button class="screen-card ${s.status}" data-sym="${esc(s.symbol)}">
         <span class="sc-top"><strong>${esc(s.symbol)}</strong><span class="pill sm ${s.status}">${STATUS_LABEL[s.status]}</span></span>
-        <span class="sc-name">${esc(s.name)}${s.sec?.methods ? ' <span class="tag sec">SEC data</span>' : ""}${s.sec?.heldBy?.length ? ` <span class="tag sec">${esc(s.sec.heldBy[0])}</span>` : ""}${s.borderline ? ' <span class="tag">Borderline</span>' : ""}</span>
+        <span class="sc-name">${esc(s.name)}${s.borderline ? ' <span class="tag">Borderline</span>' : ""}</span>
         ${(() => { const q = PriceFeed.get(s.symbol); return q ? `<span class="sc-price"><strong>${money(q.price)}</strong> <span class="${trend(q.change)}">${pct(q.changePct)} today</span></span>` : '<span class="sc-price muted">Price loading…</span>'; })()}
         <span class="muted">${esc(s.sector)}${imp != null ? ` · ${imp.toFixed(1)}% impermissible` : ""}</span>
+        ${s.sec?.heldBy?.length ? `<span class="sc-funds">Held by ${s.sec.heldBy.map(esc).join(", ")}</span>` : ""}
       </button>`;
     }).join("");
   }
@@ -732,7 +735,7 @@
         <td>${esc(i.category)}</td>
         <td class="num">${money(i.amount)}</td>
         <td class="num ${p ? "down" : "muted"}">${p ? money(p) : "-"}</td>
-        <td class="actions"><button class="icon-btn" data-del="${i.id}" aria-label="Delete entry">🗑</button></td>
+        <td class="actions"><button class="icon-btn" data-del="${i.id}" aria-label="Delete entry">${TRASH}</button></td>
       </tr>`;
     }).join("");
   }
@@ -1003,13 +1006,13 @@
     $("#salesEmpty").hidden = sales.length > 0;
     $("#salesBody").innerHTML = sales.map(x => `<tr>
       <td class="nowrap">${esc(x.date)}</td>
-      <td><strong>${esc(x.symbol)}</strong>${x.example ? ' <span class="tag">Example</span>' : ""}</td>
+      <td><strong>${esc(x.symbol)}</strong></td>
       <td class="num">${fmtShares(x.shares)}</td>
       <td class="num">${money(x.price)}</td>
       <td class="num">${money(x.proceeds)}</td>
       <td class="num">${x.cost != null ? money(x.cost) : '<span class="muted" title="No matching buy found">unknown</span>'}</td>
       <td class="num ${trend(x.gain)}">${x.gain != null ? money(x.gain, true) : "-"}</td>
-      <td class="actions"><button class="icon-btn" data-undo="${esc(x.id)}" aria-label="Remove this sale">🗑</button></td>
+      <td class="actions"><button class="icon-btn" data-undo="${esc(x.id)}" aria-label="Remove this sale">${TRASH}</button></td>
     </tr>`).join("");
 
     if (!state.holdings.length) {
