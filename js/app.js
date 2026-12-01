@@ -1544,9 +1544,17 @@
     try {
       state = { ...blankState(), ...JSON.parse(d.stateJson || "{}") };
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      if (d.finnhub !== undefined) { localStorage.setItem(KEY_STORE, d.finnhub || ""); $("#apiKey").value = d.finnhub || ""; PriceFeed.setKey(d.finnhub || ""); checkFinnhub(d.finnhub || "", false); }
-      if (d.twelve !== undefined) { localStorage.setItem(TD_KEY_STORE, d.twelve || ""); $("#tdKey").value = d.twelve || ""; History.setKey(d.twelve || ""); checkTwelve(d.twelve || "", false); }
+      // API keys: take the account's key, but never let a blank one wipe a key saved on
+      // this device (an account saved from a phone without keys would otherwise erase it).
+      // In that case this device's key is uploaded so every device gets it.
+      let keepLocalKeys = false;
+      const localFh = localStorage.getItem(KEY_STORE) || "", localTd = localStorage.getItem(TD_KEY_STORE) || "";
+      const fh = d.finnhub || localFh, td = d.twelve || localTd;
+      if ((!d.finnhub && localFh) || (!d.twelve && localTd)) keepLocalKeys = true;
+      localStorage.setItem(KEY_STORE, fh); $("#apiKey").value = fh; PriceFeed.setKey(fh); checkFinnhub(fh, false);
+      localStorage.setItem(TD_KEY_STORE, td); $("#tdKey").value = td; History.setKey(td); checkTwelve(td, false);
       if (d.skin) setSkin(d.skin);
+      if (keepLocalKeys) setTimeout(() => pushNow(), 0);
     } catch (e) { console.warn(e); }
     cloud.applying = false;
     rememberSynced(d);

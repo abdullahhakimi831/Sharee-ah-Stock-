@@ -1,13 +1,15 @@
 name: Update Shariah ratios
 
-# Rechecks prices, filings and Shariah fund holdings every weekday just after the US
-# market opens, and can be run by hand from the Actions tab.
-# GitHub schedules run in UTC, so both the winter (EST, UTC-5) and summer (EDT, UTC-4)
-# times for 9:35 AM New York are listed; the first step skips whichever is wrong today.
+# Rechecks prices, filings and Shariah fund holdings once every US trading day, as soon
+# after the 9:30 AM New York open as GitHub starts the job, and can be run by hand from
+# the Actions tab.
+#
+# GitHub starts scheduled runs late, sometimes by many hours, so the job is scheduled every
+# hour of the trading day (UTC times covering both EST and EDT). scripts/market-gate.mjs
+# lets only the first run after the open update the data; the rest that day skip in seconds.
 on:
   schedule:
-    - cron: "35 13 * * 1-5"
-    - cron: "35 14 * * 1-5"
+    - cron: "35 13-21 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -22,24 +24,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Run only around the New York market open
-        id: gate
-        run: |
-          now=$(TZ=America/New_York date +%H%M)
-          if [ "${{ github.event_name }}" != "schedule" ] || { [ $((10#$now)) -ge 930 ] && [ $((10#$now)) -lt 1030 ]; }; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Skipping: it is $now in New York, outside the 9:30-10:30 AM window."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
-
+      # Check out the branch tip (not the commit the run was queued on), so a run that waited
+      # in the queue sees an update another run already made today.
       - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'true'
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
-        if: steps.gate.outputs.run == 'true'
         with:
           node-version: 22
+
+      - name: Decide whether today's update is still needed
+        id: gate
+        run: node scripts/market-gate.mjs
 
       - name: Install the Anthropic SDK (used only when ANTHROPIC_API_KEY is set)
         if: steps.gate.outputs.run == 'true'
@@ -66,4 +63,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update Shariah ratios from SEC filings"
+          git pull --rebase --quiet origin "${{ github.ref_name }}"
           git push
