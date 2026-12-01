@@ -101,15 +101,22 @@ function units(facts, tag) {
   if (!f) return [];
   return f.units.USD || f.units.shares || Object.values(f.units)[0] || [];
 }
+/*
+ * The most recent value across several alternative tags. Companies switch tags over time
+ * (Apple reported revenue as SalesRevenueNet until 2018, then as RevenueFromContract...),
+ * so the latest period is found across all tags first; the tag order only breaks ties.
+ * Taking the first tag that has any data would return a figure from years ago.
+ */
+function latestAcross(facts, tags, keep) {
+  const byTag = tags.map(tag => ({ tag, pts: units(facts, tag).filter(keep) })).filter(x => x.pts.length);
+  if (!byTag.length) return null;
+  const end = byTag.reduce((m, x) => x.pts.reduce((mm, p) => (p.end > mm ? p.end : mm), m), "");
+  const { tag, pts } = byTag.find(x => x.pts.some(p => p.end === end));
+  const best = pts.filter(p => p.end === end).sort((a, b) => b.filed.localeCompare(a.filed))[0];
+  return { tag, val: best.val, end, form: best.form, filed: best.filed, accn: best.accn };
+}
 function latestInstant(facts, tags) {
-  for (const tag of tags) {
-    const pts = units(facts, tag).filter(p => !p.start && FORMS.has(p.form));
-    if (!pts.length) continue;
-    const end = pts.reduce((m, p) => (p.end > m ? p.end : m), "");
-    const best = pts.filter(p => p.end === end).sort((a, b) => b.filed.localeCompare(a.filed))[0];
-    return { tag, val: best.val, end, form: best.form, filed: best.filed, accn: best.accn };
-  }
-  return null;
+  return latestAcross(facts, tags, p => !p.start && FORMS.has(p.form));
 }
 function instantAt(facts, tag, end) {
   const pts = units(facts, tag).filter(p => !p.start && p.end === end && FORMS.has(p.form));
@@ -119,16 +126,12 @@ function firstAt(facts, tags, end) {
   for (const t of tags) { const v = instantAt(facts, t, end); if (v != null) return { tag: t, val: v }; }
   return null;
 }
+/* A full-year figure: the latest year across all tags, or the year ending on `end`. */
 function latestAnnual(facts, tags, end) {
-  for (const tag of tags) {
-    const pts = units(facts, tag).filter(p => p.start && days(p.start, p.end) > 330 && days(p.start, p.end) < 380 && (end ? p.end === end : true));
-    if (!pts.length) continue;
-    const last = pts.reduce((m, p) => (p.end > m ? p.end : m), "");
-    const best = pts.filter(p => p.end === last).sort((a, b) => b.filed.localeCompare(a.filed))[0];
-    return { tag, val: best.val, end: best.end };
-  }
-  return null;
+  return latestAcross(facts, tags, p => p.start && days(p.start, p.end) > 330 && days(p.start, p.end) < 380 && (end ? p.end === end : true));
 }
+// A yearly figure older than this, measured from the balance sheet date, is treated as missing
+const MAX_YEAR_AGE_DAYS = 460;
 
 const TAGS = {
   revenue: ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax",
@@ -187,11 +190,20 @@ function financials(facts) {
   const rec = firstAt(facts, TAGS.receivables, end);
   if (!rec) missing.push("receivables");
 
-  const revenue = latestAnnual(facts, TAGS.revenue);
+  let revenue = latestAnnual(facts, TAGS.revenue);
+  if (revenue && days(revenue.end, end) > MAX_YEAR_AGE_DAYS) {
+    notes.push(`The latest yearly revenue in the SEC data is for the year ending ${revenue.end}, too old to compare with this balance sheet.`);
+    revenue = null;
+  }
   let interest = null, interestBasis = null;
   if (revenue) {
-    const pure = latestAnnual(facts, TAGS.interestPure, revenue.end) || latestAnnual(facts, TAGS.interestPure);
-    const mixed = !pure && (latestAnnual(facts, TAGS.interestMixed, revenue.end) || latestAnnual(facts, TAGS.interestMixed));
+    // Interest for the same year as revenue; another year only if it is the neighbouring one
+    const sameYear = (tags) => {
+      const p = latestAnnual(facts, tags, revenue.end) || latestAnnual(facts, tags);
+      return p && Math.abs(days(p.end, revenue.end)) <= 400 ? p : null;
+    };
+    const pure = sameYear(TAGS.interestPure);
+    const mixed = !pure && sameYear(TAGS.interestMixed);
     if (pure) { interest = pure; interestBasis = "interest"; }
     else if (mixed) { interest = mixed; interestBasis = "includes dividends or other income"; notes.push("Interest income is reported together with dividends or other income, so the interest share may be overstated."); }
     else missing.push("interest income");
