@@ -208,6 +208,12 @@ function financials(facts) {
     else if (mixed) { interest = mixed; interestBasis = "includes dividends or other income"; notes.push("Interest income is reported together with dividends or other income, so the interest share may be overstated."); }
     else missing.push("interest income");
   } else missing.push("revenue");
+  // For the job log: interest-like tags the company did report for the revenue year,
+  // so a missing figure can be traced to a tag this script doesn't know yet
+  const interestCandidates = revenue && !interest
+    ? Object.keys(facts["us-gaap"] || {}).filter(t => /(interest|investment).*income|income.*interest/i.test(t))
+        .map(t => ({ t, p: latestAnnual(facts, [t], revenue.end) })).filter(x => x.p).map(x => `${x.t}=${x.p.val}`)
+    : [];
 
   const sh = latestInstant(facts, TAGS.shares) || latestAnnual(facts, TAGS.sharesFallback);
   if (!sh) missing.push("shares outstanding");
@@ -221,7 +227,7 @@ function financials(facts) {
     interestIncome: interest ? Math.max(0, interest.val) : null, interestBasis,
     debt, cash, receivables: rec?.val ?? null, assets, shares: sh?.val ?? null, shareHist,
     tags: { debt: debtHow || null, cash: [cashLine?.tag, ...secTags].filter(Boolean).join(" + ") || null, receivables: rec?.tag || null, revenue: revenue?.tag || null, interest: interest?.tag || null },
-    notes, missing,
+    notes, missing, interestCandidates,
   };
 }
 
@@ -540,6 +546,7 @@ async function main() {
       stocks[sym] = entry;
       const res = Object.entries(methods).map(([k, m]) => `${k}:${m.result}`).join(" ");
       console.log(`${sym.padEnd(6)} ${res}  funds:${fundList.join(",") || "-"}${f.missing.length ? `  missing:${f.missing.join(",")}` : ""}`);
+      if (f.interestCandidates.length) console.log(`       interest-like tags for ${f.revenueYearEnd}: ${f.interestCandidates.join(" ")}`);
     } catch (e) {
       skipped[sym] = `Error: ${e.message}`;
       if (previous[sym]) stocks[sym] = { ...previous[sym], stale: true };
