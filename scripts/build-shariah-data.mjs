@@ -137,8 +137,13 @@ const TAGS = {
   revenue: ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax",
     "SalesRevenueNet", "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense", "RevenuesAndOtherIncome"],
   // Interest only (preferred), then lines that also include dividends or other income (overstates; flagged)
-  interestPure: ["InvestmentIncomeInterest", "InterestIncomeOther", "InterestIncomeOperating", "InterestIncomeNonoperating", "InterestIncome"],
-  interestMixed: ["InvestmentIncomeInterestAndDividend", "InterestAndDividendIncomeOperating", "InterestAndOtherIncome", "InvestmentIncomeNonoperating"],
+  interestPure: ["InvestmentIncomeInterest", "InterestIncomeOther", "InterestIncomeOperating", "InterestIncomeNonoperating", "InterestIncome",
+    "InterestIncomeOperatingAndNonoperating", "InterestIncomeInterestEarningAsset"],
+  interestMixed: ["InvestmentIncomeInterestAndDividend", "InterestAndDividendIncomeOperating", "InterestAndOtherIncome", "InvestmentIncomeNonoperating",
+    "InvestmentIncomeNet"],
+  // Last resort: interest income worked out as net interest + interest expense for the same year
+  interestNet: ["InterestIncomeExpenseNet", "InterestIncomeExpenseNonoperatingNet"],
+  interestExpense: ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt", "InterestAndDebtExpense"],
   debtTotal: ["LongTermDebt", "DebtLongtermAndShorttermCombinedAmount", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
     "DebtInstrumentCarryingAmount", "LongTermNotesPayable", "NotesPayable", "SeniorLongTermNotes", "SeniorNotes"],
   debtParts: [
@@ -204,8 +209,15 @@ function financials(facts) {
     };
     const pure = sameYear(TAGS.interestPure);
     const mixed = !pure && sameYear(TAGS.interestMixed);
+    const net = !pure && !mixed && latestAnnual(facts, TAGS.interestNet, revenue.end);
+    const expense = net && latestAnnual(facts, TAGS.interestExpense, revenue.end);
     if (pure) { interest = pure; interestBasis = "interest"; }
     else if (mixed) { interest = mixed; interestBasis = "includes dividends or other income"; notes.push("Interest income is reported together with dividends or other income, so the interest share may be overstated."); }
+    else if (net && expense) {
+      interest = { tag: `${net.tag} + ${expense.tag}`, val: net.val + expense.val, end: net.end };
+      interestBasis = "net interest plus interest expense";
+      notes.push("The filing reports only net interest, so interest income is worked out as net interest plus interest expense.");
+    }
     else missing.push("interest income");
   } else missing.push("revenue");
   // For the job log: interest-like tags the company did report for the revenue year,

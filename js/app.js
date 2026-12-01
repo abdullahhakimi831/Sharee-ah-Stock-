@@ -19,6 +19,12 @@
   };
   const TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>';
   const STATUS_LABEL = { halal: "Halal", doubtful: "Doubtful", haram: "Not compliant" };
+  // How a filing's interest income was measured, when it isn't a plain interest line
+  const basisNote = (sec, lead = "") => {
+    const b = sec?.interestBasis;
+    if (!b || b === "interest") return "";
+    return lead + (b === "net interest plus interest expense" ? "from net interest" : "incl. dividends");
+  };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -125,7 +131,7 @@
     const otherBad = sec.ai ? aiItems.map(i => ({ label: `${AI_LABEL[i.category] || "Other"} (10-K)`, pct: Math.round(i.pct_of_revenue * 10) / 10, ok: false, ai: true }))
       : base.filter(r => !r.ok && !/interest/i.test(r.label));
     let bad = [...otherBad];
-    if (interest != null) bad.push({ label: `Interest income (SEC filing${sec.interestBasis && sec.interestBasis !== "interest" ? ", incl. dividends" : ""})`, pct: Math.round(interest * 10) / 10, ok: false, sec: true });
+    if (interest != null) bad.push({ label: `Interest income (SEC filing${basisNote(sec, ", ")})`, pct: Math.round(interest * 10) / 10, ok: false, sec: true });
     else bad.push(...base.filter(r => !r.ok && /interest/i.test(r.label)));
     // Shares of revenue can't add up to more than 100%: scale the impermissible slices down if they do
     const rawBad = bad.reduce((t, r) => t + r.pct, 0);
@@ -548,7 +554,7 @@
             <ul class="fin-screen">${Object.keys(m.limits).map(k => {
               const v = m.ratios[k], lim = m.limits[k], ok = m.pass[k];
               const near = ok && v >= lim - BORDERLINE;
-              return `<li><span>${METRIC_LABEL[k]}${k === "interest" && sec.interestBasis && sec.interestBasis !== "interest" ? " (incl. dividends)" : ""}</span>
+              return `<li><span>${METRIC_LABEL[k]}${k === "interest" && basisNote(sec) ? ` (${basisNote(sec)})` : ""}</span>
                 <span class="fin-val ${ok == null ? "muted" : !ok ? "down" : near ? "warn" : "up"}">${v == null ? "missing" : v + "%"} <small>/ ${lim}%</small></span>
                 <span class="fin-bar"><span class="${ok === false ? "bad" : near ? "near" : "ok"}" style="width:${v == null ? 0 : Math.min(100, (v / lim) * 100)}%"></span></span></li>`;
             }).join("")}</ul>
