@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T20:35:51.455Z",
+ "generated": "2026-12-31T20:50:49.595Z",
  "method": "Financial screens from SEC XBRL filings under four published methodologies; fund holdings from SEC N-PORT filings; optional 10-K review by Claude.",
  "methods": {
   "aaoifi": {
@@ -79,12 +79,12 @@
     "receivables": 43817000000,
     "totalAssets": 404548000000,
     "shares": 14532182000,
-    "marketCap": 4929897421680,
+    "marketCap": 4901414344960,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 339.24,
-    "prevClose": 343.4,
-    "priceAt": "2026-12-30T20:25:35.000Z"
+    "price": 337.28,
+    "prevClose": 339.98,
+    "priceAt": "2026-12-31T20:40:31.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -92,7 +92,7 @@
      "ratios": {
       "interest": null,
       "debt": 1.63,
-      "cash": 2.78
+      "cash": 2.79
      },
      "limits": {
       "interest": 5,
@@ -105,7 +105,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 4929897421680,
+     "baseValue": 4901414344960,
      "result": "incomplete"
     },
     "sp": {
@@ -211,7 +211,7 @@
     },
     {
      "asOf": "2026-09-26",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -237,12 +237,12 @@
     "receivables": 62084000000,
     "totalAssets": 779403000000,
     "shares": 7426194552,
-    "marketCap": 3418500138122.1597,
+    "marketCap": 3395553196956.48,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 460.33,
-    "prevClose": 461.84,
-    "priceAt": "2026-12-30T20:25:34.000Z"
+    "price": 457.24,
+    "prevClose": 462.17,
+    "priceAt": "2026-12-31T20:40:28.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -250,7 +250,7 @@
      "ratios": {
       "interest": 0.99,
       "debt": 1.04,
-      "cash": 1.89
+      "cash": 1.9
      },
      "limits": {
       "interest": 5,
@@ -263,7 +263,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 3418500138122.1597,
+     "baseValue": 3395553196956.48,
      "result": "pass"
     },
     "sp": {
@@ -370,7 +370,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -396,20 +396,20 @@
     "receivables": 81033000000,
     "totalAssets": 372188000000,
     "shares": 24000000000,
-    "marketCap": 3272400000000,
+    "marketCap": 3233519999999.9995,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 136.35,
-    "prevClose": 140.11,
-    "priceAt": "2026-12-30T20:25:36.000Z"
+    "price": 134.73,
+    "prevClose": 136.67,
+    "priceAt": "2026-12-31T20:40:31.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.07,
-      "debt": 0.99,
-      "cash": 0.89
+      "debt": 1,
+      "cash": 0.9
      },
      "limits": {
       "interest": 5,
@@ -422,7 +422,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 3272400000000,
+     "baseValue": 3233519999999.9995,
      "result": "pass"
     },
     "sp": {
@@ -527,7 +527,7 @@
     },
     {
      "asOf": "2026-10-25",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -553,20 +553,20 @@
     "receivables": 4636000000,
     "totalAssets": 157517000000,
     "shares": 3952757946,
-    "marketCap": 1526278425688.98,
+    "marketCap": 1548018594391.98,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 386.13,
-    "prevClose": 384.24,
-    "priceAt": "2026-12-30T20:25:36.000Z"
+    "price": 391.63,
+    "prevClose": 387.54,
+    "priceAt": "2026-12-31T20:40:31.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.77,
-      "debt": 0.52,
-      "cash": 2.98
+      "debt": 0.51,
+      "cash": 2.94
      },
      "limits": {
       "interest": 5,
@@ -579,7 +579,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1526278425688.98,
+     "baseValue": 1548018594391.98,
      "result": "pass"
     },
     "sp": {
@@ -674,7 +674,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -700,20 +700,20 @@
     "receivables": 9209000000,
     "totalAssets": 94812000000,
     "shares": 1640087251,
-    "marketCap": 776138489790.73,
+    "marketCap": 760902079228.94,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 473.23,
-    "prevClose": 476.95,
-    "priceAt": "2026-12-30T20:25:36.000Z"
+    "price": 463.94,
+    "prevClose": 473.05,
+    "priceAt": "2026-12-31T20:40:29.000Z"
    },
    "interestBasis": "net interest plus interest expense",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1,
-      "debt": 0.91,
-      "cash": 2.03
+      "debt": 0.93,
+      "cash": 2.07
      },
      "limits": {
       "interest": 5,
@@ -726,7 +726,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 776138489790.73,
+     "baseValue": 760902079228.94,
      "result": "pass"
     },
     "sp": {
@@ -833,7 +833,7 @@
     },
     {
      "asOf": "2026-09-26",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -875,20 +875,20 @@
     "receivables": 2081000000,
     "totalAssets": 29981000000,
     "shares": 389200000,
-    "marketCap": 78419908000,
+    "marketCap": 78925868000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 201.49,
-    "prevClose": 205.01,
-    "priceAt": "2026-12-30T20:25:54.000Z"
+    "price": 202.79,
+    "prevClose": 201.79,
+    "priceAt": "2026-12-31T20:40:53.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.11,
-      "debt": 6.08,
-      "cash": 7.19
+      "debt": 6.04,
+      "cash": 7.14
      },
      "limits": {
       "interest": 5,
@@ -901,7 +901,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 78419908000,
+     "baseValue": 78925868000,
      "result": "pass"
     },
     "sp": {
@@ -996,7 +996,7 @@
    "history": [
     {
      "asOf": "2026-08-28",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1022,20 +1022,20 @@
     "receivables": 6365000000,
     "totalAssets": 110706000000,
     "shares": 796000000,
-    "marketCap": 121891480000,
+    "marketCap": 121700439999.99998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 153.13,
-    "prevClose": 156.29,
-    "priceAt": "2026-12-30T20:25:53.000Z"
+    "price": 152.89,
+    "prevClose": 152.95,
+    "priceAt": "2026-12-31T20:40:52.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.3,
-      "debt": 32.24,
-      "cash": 6.01
+      "debt": 32.29,
+      "cash": 6.02
      },
      "limits": {
       "interest": 5,
@@ -1048,7 +1048,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 121891480000,
+     "baseValue": 121700439999.99998,
      "result": "fail"
     },
     "sp": {
@@ -1153,7 +1153,7 @@
     },
     {
      "asOf": "2026-10-31",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -1179,20 +1179,20 @@
     "receivables": 22716000000,
     "totalAssets": 478836000000,
     "shares": 2574000000,
-    "marketCap": 1808827020000,
+    "marketCap": 1798299360000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 702.73,
-    "prevClose": 722.07,
-    "priceAt": "2026-12-30T20:25:59.000Z"
+    "price": 698.64,
+    "prevClose": 705.19,
+    "priceAt": "2026-12-31T20:40:53.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.06,
-      "debt": 4.64,
-      "cash": 4.56
+      "debt": 4.67,
+      "cash": 4.58
      },
      "limits": {
       "interest": 5,
@@ -1205,7 +1205,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1808827020000,
+     "baseValue": 1798299360000,
      "result": "pass"
     },
     "sp": {
@@ -1299,7 +1299,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1325,20 +1325,20 @@
     "receivables": 18987000000,
     "totalAssets": 197425000000,
     "shares": 2407310266,
-    "marketCap": 621591583783.86,
+    "marketCap": 618341714924.76,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 258.21,
-    "prevClose": 259.8,
-    "priceAt": "2026-12-30T20:25:57.000Z"
+    "price": 256.86,
+    "prevClose": 257.93,
+    "priceAt": "2026-12-31T20:41:17.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.12,
-      "debt": 7.18,
-      "cash": 2.77
+      "debt": 7.22,
+      "cash": 2.79
      },
      "limits": {
       "interest": 5,
@@ -1351,7 +1351,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 621591583783.86,
+     "baseValue": 618341714924.76,
      "result": "pass"
     },
     "sp": {
@@ -1446,7 +1446,7 @@
    "history": [
     {
      "asOf": "2026-09-27",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1472,19 +1472,19 @@
     "receivables": 22089000000,
     "totalAssets": 148072000000,
     "shares": 940745031,
-    "marketCap": 1261454419518.21,
+    "marketCap": 1247521985609.0999,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 1340.91,
-    "prevClose": 1350.39,
-    "priceAt": "2026-12-30T20:26:20.000Z"
+    "price": 1326.1,
+    "prevClose": 1339.25,
+    "priceAt": "2026-12-31T20:41:16.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.27,
-      "debt": 3.72,
+      "debt": 3.77,
       "cash": 0.39
      },
      "limits": {
@@ -1498,7 +1498,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1261454419518.21,
+     "baseValue": 1247521985609.0999,
      "result": "pass"
     },
     "sp": {
@@ -1603,7 +1603,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -1629,20 +1629,20 @@
     "receivables": 14192000000,
     "totalAssets": 204544000000,
     "shares": 5699853733,
-    "marketCap": 151445113685.81,
+    "marketCap": 150191145864.55002,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 26.57,
-    "prevClose": 26.67,
-    "priceAt": "2026-12-30T20:26:20.000Z"
+    "price": 26.35,
+    "prevClose": 26.55,
+    "priceAt": "2026-12-31T20:41:17.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.96,
-      "debt": 41.34,
-      "cash": 7.23
+      "debt": 41.68,
+      "cash": 7.29
      },
      "limits": {
       "interest": 5,
@@ -1655,7 +1655,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 151445113685.81,
+     "baseValue": 150191145864.55002,
      "result": "fail"
     },
     "sp": {
@@ -1759,7 +1759,7 @@
     },
     {
      "asOf": "2026-09-27",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -1785,20 +1785,20 @@
     "receivables": 66533000000,
     "totalAssets": 470917000000,
     "shares": 4079222444,
-    "marketCap": 659855022541.44,
+    "marketCap": 664994842820.88,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 161.76,
-    "prevClose": 162.84,
-    "priceAt": "2026-12-30T20:27:28.000Z"
+    "price": 163.02,
+    "prevClose": 161.81,
+    "priceAt": "2026-12-31T20:42:23.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 4.51,
-      "cash": 1.84
+      "debt": 4.47,
+      "cash": 1.83
      },
      "limits": {
       "interest": 5,
@@ -1811,7 +1811,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 659855022541.44,
+     "baseValue": 664994842820.88,
      "result": "incomplete"
     },
     "sp": {
@@ -1917,7 +1917,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -1943,20 +1943,20 @@
     "receivables": 23400000000,
     "totalAssets": 333786000000,
     "shares": 1965421686,
-    "marketCap": 419460296226.12,
+    "marketCap": 422781858875.46,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 213.42,
-    "prevClose": 215.13,
-    "priceAt": "2026-12-30T20:27:27.000Z"
+    "price": 215.11,
+    "prevClose": 213.12,
+    "priceAt": "2026-12-31T20:42:22.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 7.99,
-      "cash": 3.32
+      "debt": 7.93,
+      "cash": 3.29
      },
      "limits": {
       "interest": 5,
@@ -1969,7 +1969,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 419460296226.12,
+     "baseValue": 422781858875.46,
      "result": "incomplete"
     },
     "sp": {
@@ -2074,7 +2074,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -2100,20 +2100,20 @@
     "receivables": 6620000000,
     "totalAssets": 133132000000,
     "shares": 2317783143,
-    "marketCap": 403641934353.45,
+    "marketCap": 399979836987.51,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 174.15,
-    "prevClose": 175.31,
-    "priceAt": "2026-12-30T20:27:49.000Z"
+    "price": 172.57,
+    "prevClose": 173.85,
+    "priceAt": "2026-12-31T20:42:46.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.49,
-      "debt": 5.42,
-      "cash": 3.81
+      "debt": 5.47,
+      "cash": 3.84
      },
      "limits": {
       "interest": 5,
@@ -2126,7 +2126,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 403641934353.45,
+     "baseValue": 399979836987.51,
      "result": "pass"
     },
     "sp": {
@@ -2221,7 +2221,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2247,20 +2247,20 @@
     "receivables": 3571000000,
     "totalAssets": 107950000000,
     "shares": 4301902335,
-    "marketCap": 405239199957,
+    "marketCap": 401840697112.35,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 94.2,
-    "prevClose": 94.7,
-    "priceAt": "2026-12-30T20:27:51.000Z"
+    "price": 93.41,
+    "prevClose": 94.11,
+    "priceAt": "2026-12-31T20:43:08.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.64,
-      "debt": 10.25,
-      "cash": 3.32
+      "debt": 10.34,
+      "cash": 3.35
      },
      "limits": {
       "interest": 5,
@@ -2273,7 +2273,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 405239199957,
+     "baseValue": 401840697112.35,
      "result": "pass"
     },
     "sp": {
@@ -2377,7 +2377,7 @@
     },
     {
      "asOf": "2026-10-02",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2403,20 +2403,20 @@
     "receivables": 13623000000,
     "totalAssets": 111976000000,
     "shares": 1362741092,
-    "marketCap": 190129637155.84003,
+    "marketCap": 189897971170.19998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 139.52,
-    "prevClose": 141.85,
-    "priceAt": "2026-12-30T20:28:12.000Z"
+    "price": 139.35,
+    "prevClose": 138.78,
+    "priceAt": "2026-12-31T20:43:05.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 29.81,
-      "cash": 5.87
+      "debt": 29.85,
+      "cash": 5.88
      },
      "limits": {
       "interest": 5,
@@ -2429,7 +2429,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 190129637155.84003,
+     "baseValue": 189897971170.19998,
      "result": "incomplete"
     },
     "sp": {
@@ -2524,7 +2524,7 @@
    "history": [
     {
      "asOf": "2026-09-05",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -2537,33 +2537,33 @@
   "NKE": {
    "name": "NIKE, Inc.",
    "cik": 320187,
-   "asOf": "2026-08-31",
+   "asOf": "2026-11-30",
    "revenueYearEnd": "2026-05-31",
    "form": "10-Q",
-   "filed": "2026-10-02",
-   "filingUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/",
+   "filed": "2026-12-30",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/",
    "values": {
     "revenue": 46398000000,
     "interestIncome": 278000000,
-    "debt": 7893000000,
-    "cashAndSecurities": 6903000000,
-    "receivables": 5242000000,
-    "totalAssets": 37794000000,
+    "debt": 6863000000,
+    "cashAndSecurities": 5623000000,
+    "receivables": 5902000000,
+    "totalAssets": 36878000000,
     "shares": 855351589,
-    "marketCap": 27944336412.63,
+    "marketCap": 27662070388.260002,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 32.67,
-    "prevClose": 33.42,
-    "priceAt": "2026-12-30T20:28:34.000Z"
+    "price": 32.34,
+    "prevClose": 32.47,
+    "priceAt": "2026-12-31T20:43:31.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.6,
-      "debt": 28.25,
-      "cash": 24.7
+      "debt": 24.81,
+      "cash": 20.33
      },
      "limits": {
       "interest": 5,
@@ -2576,7 +2576,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 27944336412.63,
+     "baseValue": 27662070388.260002,
      "result": "pass"
     },
     "sp": {
@@ -2628,9 +2628,9 @@
     "msci": {
      "ratios": {
       "interest": 0.6,
-      "debt": 20.88,
-      "cash": 18.26,
-      "recCash": 32.13
+      "debt": 18.61,
+      "cash": 15.25,
+      "recCash": 31.25
      },
      "limits": {
       "interest": 5,
@@ -2645,7 +2645,7 @@
       "recCash": true
      },
      "base": "assets",
-     "baseValue": 37794000000,
+     "baseValue": 36878000000,
      "result": "pass"
     }
    },
@@ -2678,6 +2678,16 @@
       "djim": "incomplete",
       "msci": "pass"
      }
+    },
+    {
+     "asOf": "2026-11-30",
+     "checked": "2026-12-31",
+     "results": {
+      "aaoifi": "pass",
+      "sp": "incomplete",
+      "djim": "incomplete",
+      "msci": "pass"
+     }
     }
    ]
   },
@@ -2697,20 +2707,20 @@
     "receivables": 6924000000,
     "totalAssets": 110102000000,
     "shares": 997852247,
-    "marketCap": 324940605713.07996,
+    "marketCap": 318813792916.5,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 325.64,
-    "prevClose": 330.36,
-    "priceAt": "2026-12-30T20:28:36.000Z"
+    "price": 319.5,
+    "prevClose": 324.49,
+    "priceAt": "2026-12-31T20:43:31.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.08,
-      "debt": 15,
-      "cash": 0.61
+      "debt": 15.29,
+      "cash": 0.62
      },
      "limits": {
       "interest": 5,
@@ -2723,7 +2733,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 324940605713.07996,
+     "baseValue": 318813792916.5,
      "result": "pass"
     },
     "sp": {
@@ -2829,7 +2839,7 @@
     },
     {
      "asOf": "2026-11-01",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -2855,12 +2865,12 @@
     "receivables": null,
     "totalAssets": 14664000000,
     "shares": 1304953255,
-    "marketCap": 228954048589.75,
+    "marketCap": 225730814049.9,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 175.45,
-    "prevClose": 177.28,
-    "priceAt": "2026-12-30T20:28:52.000Z"
+    "price": 172.98,
+    "prevClose": 176.06,
+    "priceAt": "2026-12-31T20:43:54.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -2868,7 +2878,7 @@
      "ratios": {
       "interest": null,
       "debt": null,
-      "cash": 2.29
+      "cash": 2.33
      },
      "limits": {
       "interest": 5,
@@ -2881,7 +2891,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 228954048589.75,
+     "baseValue": 225730814049.9,
      "result": "incomplete"
     },
     "sp": {
@@ -2986,7 +2996,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -3012,20 +3022,20 @@
     "receivables": 98242000000,
     "totalAssets": 1243390000000,
     "shares": 10813138306,
-    "marketCap": 2935010130397.58,
+    "marketCap": 2917060320809.6196,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 271.43,
-    "prevClose": 273.99,
-    "priceAt": "2026-12-30T20:29:19.000Z"
+    "price": 269.77,
+    "prevClose": 271.84,
+    "priceAt": "2026-12-31T20:44:17.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.61,
-      "debt": 6.18,
-      "cash": 3.89
+      "debt": 6.21,
+      "cash": 3.92
      },
      "limits": {
       "interest": 5,
@@ -3038,7 +3048,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 2935010130397.58,
+     "baseValue": 2917060320809.6196,
      "result": "pass"
     },
     "sp": {
@@ -3140,7 +3150,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3166,20 +3176,20 @@
     "receivables": 72784000000,
     "totalAssets": 1003312000000,
     "shares": 12230000000,
-    "marketCap": 3446047100000,
+    "marketCap": 3430759600000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 281.77,
-    "prevClose": 285.55,
-    "priceAt": "2026-12-30T20:29:21.000Z"
+    "price": 280.52,
+    "prevClose": 282.05,
+    "priceAt": "2026-12-31T20:44:17.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.08,
-      "debt": 3.7,
-      "cash": 7.69
+      "debt": 3.72,
+      "cash": 7.73
      },
      "limits": {
       "interest": 5,
@@ -3192,7 +3202,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 3446047100000,
+     "baseValue": 3430759600000,
      "result": "pass"
     },
     "sp": {
@@ -3297,7 +3307,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3323,19 +3333,19 @@
     "receivables": 3749000000,
     "totalAssets": 94360000000,
     "shares": 469280842,
-    "marketCap": 828388445284,
+    "marketCap": 828036448883,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 443.36,
-    "prevClose": 446.89,
-    "priceAt": "2026-12-30T20:29:19.000Z"
+    "price": 435.46,
+    "prevClose": 443.11,
+    "priceAt": "2026-12-31T20:44:39.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.25,
-      "debt": 2.66,
+      "debt": 2.67,
       "cash": 1.56
      },
      "limits": {
@@ -3349,7 +3359,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 828388445284,
+     "baseValue": 828036448883,
      "result": "pass"
     },
     "sp": {
@@ -3439,7 +3449,7 @@
    },
    "notes": [
     "Interest income is reported together with dividends or other income, so the interest share may be overstated.",
-    "The filing's share count gave a market value of 208,060,354,109 dollars, far from Finnhub's figure, so Finnhub's is used."
+    "The filing's share count gave a market value of 204,353,035,457 dollars, far from Finnhub's figure, so Finnhub's is used."
    ],
    "history": [
     {
@@ -3454,7 +3464,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3480,20 +3490,20 @@
     "receivables": 5258000000,
     "totalAssets": 58149000000,
     "shares": 122530193,
-    "marketCap": 594150826942,
+    "marketCap": 595170088102,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 677.16,
-    "prevClose": 683.18,
-    "priceAt": "2026-12-30T20:29:43.000Z"
+    "price": 665.31,
+    "prevClose": 676.52,
+    "priceAt": "2026-12-31T20:44:37.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.99,
-      "debt": 4.03,
-      "cash": 1.71
+      "debt": 4.02,
+      "cash": 1.7
      },
      "limits": {
       "interest": 5,
@@ -3506,7 +3516,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 594150826942,
+     "baseValue": 595170088102,
      "result": "pass"
     },
     "sp": {
@@ -3596,7 +3606,7 @@
    },
    "notes": [
     "Interest income is reported together with dividends or other income, so the interest share may be overstated.",
-    "The filing's share count gave a market value of 82,972,545,492 dollars, far from Finnhub's figure, so Finnhub's is used."
+    "The filing's share count gave a market value of 81,520,562,705 dollars, far from Finnhub's figure, so Finnhub's is used."
    ],
    "history": [
     {
@@ -3611,7 +3621,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3637,12 +3647,12 @@
     "receivables": 3714000000,
     "totalAssets": 95167000000,
     "shares": 443773236,
-    "marketCap": 467035829031.12006,
+    "marketCap": 466614244456.92,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 1052.42,
-    "prevClose": 1056.83,
-    "priceAt": "2026-12-30T20:30:05.000Z"
+    "price": 1051.47,
+    "prevClose": 1053.83,
+    "priceAt": "2026-12-31T20:44:51.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
@@ -3663,7 +3673,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 467035829031.12006,
+     "baseValue": 466614244456.92,
      "result": "pass"
     },
     "sp": {
@@ -3767,7 +3777,7 @@
     },
     {
      "asOf": "2026-11-22",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3793,20 +3803,20 @@
     "receivables": 12769000000,
     "totalAssets": 311615000000,
     "shares": 7918469898,
-    "marketCap": 977851847704.02,
+    "marketCap": 976030599627.48,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 123.49,
-    "prevClose": 124.61,
-    "priceAt": "2026-12-30T20:30:06.000Z"
+    "price": 123.26,
+    "prevClose": 123.3,
+    "priceAt": "2026-12-31T20:45:22.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.05,
-      "debt": 5.88,
-      "cash": 1.37
+      "debt": 5.89,
+      "cash": 1.38
      },
      "limits": {
       "interest": 5,
@@ -3819,7 +3829,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 977851847704.02,
+     "baseValue": 976030599627.48,
      "result": "pass"
     },
     "sp": {
@@ -3921,7 +3931,7 @@
     },
     {
      "asOf": "2026-10-31",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -3947,19 +3957,19 @@
     "receivables": 2483000000,
     "totalAssets": 60657000000,
     "shares": 705784744,
-    "marketCap": 203781229135.12003,
+    "marketCap": 203371873983.59998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 288.73,
-    "prevClose": 290.14,
-    "priceAt": "2026-12-30T20:30:05.000Z"
+    "price": 288.15,
+    "prevClose": 288.72,
+    "priceAt": "2026-12-31T20:45:21.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 19.53,
+      "debt": 19.57,
       "cash": 0.59
      },
      "limits": {
@@ -3973,7 +3983,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 203781229135.12003,
+     "baseValue": 203371873983.59998,
      "result": "incomplete"
     },
     "sp": {
@@ -4076,7 +4086,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -4102,20 +4112,20 @@
     "receivables": null,
     "totalAssets": 5091545000000,
     "shares": 2655609509,
-    "marketCap": 819122753051.0499,
+    "marketCap": 810067124625.3601,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 308.45,
-    "prevClose": 311.19,
-    "priceAt": "2026-12-30T20:30:50.000Z"
+    "price": 305.04,
+    "prevClose": 308.22,
+    "priceAt": "2026-12-31T20:45:46.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 15.36,
-      "debt": 64.89,
-      "cash": 39.83
+      "debt": 65.61,
+      "cash": 40.28
      },
      "limits": {
       "interest": 5,
@@ -4128,7 +4138,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 819122753051.0499,
+     "baseValue": 810067124625.3601,
      "result": "fail"
     },
     "sp": {
@@ -4231,7 +4241,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4257,20 +4267,20 @@
     "receivables": null,
     "totalAssets": 3427704000000,
     "shares": 6900209006,
-    "marketCap": 322653773120.56,
+    "marketCap": 320376704148.58,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 46.76,
-    "prevClose": 47.19,
-    "priceAt": "2026-12-30T20:30:48.000Z"
+    "price": 46.43,
+    "prevClose": 46.7,
+    "priceAt": "2026-12-31T20:45:47.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 18.06,
-      "debt": 98.77,
-      "cash": 77.37
+      "debt": 99.47,
+      "cash": 77.92
      },
      "limits": {
       "interest": 5,
@@ -4283,7 +4293,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 322653773120.56,
+     "baseValue": 320376704148.58,
      "result": "fail"
     },
     "sp": {
@@ -4386,7 +4396,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4412,20 +4422,20 @@
     "receivables": null,
     "totalAssets": 2253291000000,
     "shares": 3001850317,
-    "marketCap": 235975453419.37,
+    "marketCap": 234024250713.31998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 78.61,
-    "prevClose": 79.33,
-    "priceAt": "2026-12-30T20:30:49.000Z"
+    "price": 77.96,
+    "prevClose": 78.48,
+    "priceAt": "2026-12-31T20:46:09.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.32,
-      "debt": 93.67,
-      "cash": 76.01
+      "debt": 94.45,
+      "cash": 76.64
      },
      "limits": {
       "interest": 5,
@@ -4438,7 +4448,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 235975453419.37,
+     "baseValue": 234024250713.31998,
      "result": "fail"
     },
     "sp": {
@@ -4541,7 +4551,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -4567,20 +4577,20 @@
     "receivables": null,
     "totalAssets": 2657202000000,
     "shares": 1749319009,
-    "marketCap": 193719587056.66,
+    "marketCap": 191690377006.22,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 110.74,
-    "prevClose": 111.68,
-    "priceAt": "2026-12-30T20:31:13.000Z"
+    "price": 109.58,
+    "prevClose": 110.65,
+    "priceAt": "2026-12-31T20:46:09.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 167.63,
-      "debt": 200.11,
-      "cash": 180.46
+      "debt": 202.23,
+      "cash": 182.37
      },
      "limits": {
       "interest": 5,
@@ -4593,7 +4603,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 193719587056.66,
+     "baseValue": 191690377006.22,
      "result": "fail"
     },
     "sp": {
@@ -4688,7 +4698,7 @@
    "history": [
     {
      "asOf": "2025-12-31",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4714,20 +4724,20 @@
     "receivables": null,
     "totalAssets": 2180426000000,
     "shares": 288434583,
-    "marketCap": 231419718978.39,
+    "marketCap": 229599696759.66,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 802.33,
-    "prevClose": 813.62,
-    "priceAt": "2026-12-30T20:31:33.000Z"
+    "price": 796.02,
+    "prevClose": 803.22,
+    "priceAt": "2026-12-31T20:46:31.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 13.03,
-      "debt": 192.21,
-      "cash": 76.38
+      "debt": 193.74,
+      "cash": 76.99
      },
      "limits": {
       "interest": 5,
@@ -4740,7 +4750,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 231419718978.39,
+     "baseValue": 229599696759.66,
      "result": "fail"
     },
     "sp": {
@@ -4843,7 +4853,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -4869,20 +4879,20 @@
     "receivables": null,
     "totalAssets": 1692027000000,
     "shares": 1563043865,
-    "marketCap": 257652150706.6,
+    "marketCap": 254916823942.85,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 164.84,
-    "prevClose": 166.79,
-    "priceAt": "2026-12-30T20:31:33.000Z"
+    "price": 163.09,
+    "prevClose": 164.37,
+    "priceAt": "2026-12-31T20:46:52.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 13.82,
-      "debt": 146.74,
-      "cash": 53.82
+      "debt": 148.32,
+      "cash": 54.4
      },
      "limits": {
       "interest": 5,
@@ -4895,7 +4905,7 @@
       "cash": false
      },
      "base": "marketCap",
-     "baseValue": 257652150706.6,
+     "baseValue": 254916823942.85,
      "result": "fail"
     },
     "sp": {
@@ -4998,7 +5008,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "fail",
@@ -5024,12 +5034,12 @@
     "receivables": null,
     "totalAssets": 1303907000000,
     "shares": 941481,
-    "marketCap": 1252235849075,
+    "marketCap": 1254738012601,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 591.9,
-    "prevClose": 590.88,
-    "priceAt": "2026-12-30T20:31:56.000Z"
+    "price": 587,
+    "prevClose": 591.36,
+    "priceAt": "2026-12-31T20:46:35.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -5037,7 +5047,7 @@
      "ratios": {
       "interest": null,
       "debt": null,
-      "cash": 3.33
+      "cash": 3.32
      },
      "limits": {
       "interest": 5,
@@ -5050,7 +5060,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 1252235849075,
+     "baseValue": 1254738012601,
      "result": "incomplete"
     },
     "sp": {
@@ -5142,7 +5152,7 @@
     "interest": null
    },
    "notes": [
-    "The filing's share count gave a market value of 557,262,604 dollars, far from Finnhub's figure, so Finnhub's is used."
+    "The filing's share count gave a market value of 552,649,347 dollars, far from Finnhub's figure, so Finnhub's is used."
    ],
    "history": [
     {
@@ -5157,7 +5167,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -5183,20 +5193,20 @@
     "receivables": 20543000000,
     "totalAssets": 312782000000,
     "shares": 896022611,
-    "marketCap": 313392868423.36,
+    "marketCap": 312917976439.53,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 349.76,
-    "prevClose": 353.85,
-    "priceAt": "2026-12-30T20:32:17.000Z"
+    "price": 349.23,
+    "prevClose": 349.5,
+    "priceAt": "2026-12-31T20:47:15.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.88,
-      "debt": 21.93,
-      "cash": 9.26
+      "debt": 21.96,
+      "cash": 9.27
      },
      "limits": {
       "interest": 5,
@@ -5209,7 +5219,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 313392868423.36,
+     "baseValue": 312917976439.53,
      "result": "pass"
     },
     "sp": {
@@ -5313,7 +5323,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5342,9 +5352,9 @@
     "marketCap": 17079759999.999998,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 33.82,
-    "prevClose": 33.82,
-    "priceAt": "2026-12-30T20:32:16.000Z"
+    "price": 33.66,
+    "prevClose": 33.89,
+    "priceAt": "2026-12-31T20:47:36.000Z"
    },
    "interestBasis": "net interest plus interest expense",
    "methods": {
@@ -5455,7 +5465,7 @@
    },
    "notes": [
     "The filing reports only net interest, so interest income is worked out as net interest plus interest expense.",
-    "The filing's share count gave a market value of 36,154 dollars, far from Finnhub's figure, so Finnhub's is used."
+    "The filing's share count gave a market value of 35,983 dollars, far from Finnhub's figure, so Finnhub's is used."
    ],
    "history": [
     {
@@ -5470,7 +5480,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5496,20 +5506,20 @@
     "receivables": 632000000,
     "totalAssets": 27191000000,
     "shares": 336486715,
-    "marketCap": 11228561679.55,
+    "marketCap": 11130980532.199999,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 33.37,
-    "prevClose": 33.565,
-    "priceAt": "2026-12-30T20:32:39.000Z"
+    "price": 33.08,
+    "prevClose": 33.21,
+    "priceAt": "2026-12-31T20:47:39.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 83.03,
-      "cash": 1.87
+      "debt": 83.76,
+      "cash": 1.89
      },
      "limits": {
       "interest": 5,
@@ -5522,7 +5532,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 11228561679.55,
+     "baseValue": 11130980532.199999,
      "result": "fail"
     },
     "sp": {
@@ -5625,7 +5635,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -5651,20 +5661,20 @@
     "receivables": 3289064000,
     "totalAssets": 27895903000,
     "shares": 235696543,
-    "marketCap": 45576640519.91,
+    "marketCap": 44141248573.04,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 193.37,
-    "prevClose": 194.38,
-    "priceAt": "2026-12-30T20:32:40.000Z"
+    "price": 187.28,
+    "prevClose": 193.19,
+    "priceAt": "2026-12-31T20:47:33.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.6,
-      "debt": 21.39,
-      "cash": 18.12
+      "debt": 22.09,
+      "cash": 18.71
      },
      "limits": {
       "interest": 5,
@@ -5677,7 +5687,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 45576640519.91,
+     "baseValue": 44141248573.04,
      "result": "pass"
     },
     "sp": {
@@ -5779,7 +5789,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5805,20 +5815,20 @@
     "receivables": 13389000000,
     "totalAssets": 206138000000,
     "shares": 1708029668,
-    "marketCap": 230361961323.16,
+    "marketCap": 227338748810.8,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 134.87,
-    "prevClose": 135.5,
-    "priceAt": "2026-12-30T20:33:01.000Z"
+    "price": 133.1,
+    "prevClose": 134.86,
+    "priceAt": "2026-12-31T20:48:01.000Z"
    },
    "interestBasis": "includes dividends or other income",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.29,
-      "debt": 19.31,
-      "cash": 2.9
+      "debt": 19.56,
+      "cash": 2.94
      },
      "limits": {
       "interest": 5,
@@ -5831,7 +5841,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 230361961323.16,
+     "baseValue": 227338748810.8,
      "result": "pass"
     },
     "sp": {
@@ -5935,7 +5945,7 @@
     },
     {
      "asOf": "2026-10-03",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -5961,12 +5971,12 @@
     "receivables": null,
     "totalAssets": 58681954000,
     "shares": 4106325903,
-    "marketCap": 256029420052.05002,
+    "marketCap": 255947293533.99,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 62.35,
-    "prevClose": 63.03,
-    "priceAt": "2026-12-30T20:33:06.000Z"
+    "price": 62.33,
+    "prevClose": 62.28,
+    "priceAt": "2026-12-31T20:48:23.000Z"
    },
    "interestBasis": "interest",
    "methods": {
@@ -5987,7 +5997,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 256029420052.05002,
+     "baseValue": 255947293533.99,
      "result": "pass"
     },
     "sp": {
@@ -6080,7 +6090,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -6106,19 +6116,19 @@
     "receivables": 678100000,
     "totalAssets": 22063700000,
     "shares": null,
-    "marketCap": 22154497588,
+    "marketCap": 22327104390,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 128,
-    "prevClose": 131.94,
-    "priceAt": "2026-12-30T20:33:25.000Z"
+    "price": 127.39,
+    "prevClose": 128.14,
+    "priceAt": "2026-12-31T20:48:24.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.11,
-      "debt": 46.56,
+      "debt": 46.2,
       "cash": 0.44
      },
      "limits": {
@@ -6132,7 +6142,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 22154497588,
+     "baseValue": 22327104390,
      "result": "fail"
     },
     "sp": {
@@ -6225,7 +6235,7 @@
    "history": [
     {
      "asOf": "2026-08-31",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -6251,20 +6261,20 @@
     "receivables": 808100000,
     "totalAssets": 22601200000,
     "shares": 0,
-    "marketCap": 6827805550,
+    "marketCap": 6845947041,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 35.49,
-    "prevClose": 36.87,
-    "priceAt": "2026-12-30T20:33:49.000Z"
+    "price": 35.32,
+    "prevClose": 35.46,
+    "priceAt": "2026-12-31T20:48:47.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.16,
-      "debt": 87.46,
-      "cash": 8.82
+      "debt": 87.23,
+      "cash": 8.8
      },
      "limits": {
       "interest": 5,
@@ -6277,7 +6287,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 6827805550,
+     "baseValue": 6845947041,
      "result": "fail"
     },
     "sp": {
@@ -6379,7 +6389,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -6405,12 +6415,12 @@
     "receivables": 83032000,
     "totalAssets": 1239388000,
     "shares": 10937000,
-    "marketCap": 2275005370,
+    "marketCap": 2243288070,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 208.01,
-    "prevClose": 212.91,
-    "priceAt": "2026-12-30T20:33:46.000Z"
+    "price": 205.11,
+    "prevClose": 206.78,
+    "priceAt": "2026-12-31T20:42:53.000Z"
    },
    "interestBasis": null,
    "methods": {
@@ -6418,7 +6428,7 @@
      "ratios": {
       "interest": null,
       "debt": null,
-      "cash": 13.54
+      "cash": 13.73
      },
      "limits": {
       "interest": 5,
@@ -6431,7 +6441,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 2275005370,
+     "baseValue": 2243288070,
      "result": "incomplete"
     },
     "sp": {
@@ -6525,7 +6535,7 @@
    "history": [
     {
      "asOf": "2026-09-26",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "incomplete",
       "sp": "incomplete",
@@ -6551,20 +6561,20 @@
     "receivables": 342000000,
     "totalAssets": 34478000000,
     "shares": 1663436915,
-    "marketCap": 128633576636.95,
+    "marketCap": 127186386520.9,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 77.33,
-    "prevClose": 77.78,
-    "priceAt": "2026-12-30T20:34:12.000Z"
+    "price": 76.46,
+    "prevClose": 77.26,
+    "priceAt": "2026-12-31T20:49:08.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.42,
-      "debt": 18.71,
-      "cash": 2.1
+      "debt": 18.92,
+      "cash": 2.12
      },
      "limits": {
       "interest": 5,
@@ -6577,7 +6587,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 128633576636.95,
+     "baseValue": 127186386520.9,
      "result": "pass"
     },
     "sp": {
@@ -6679,7 +6689,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -6705,20 +6715,20 @@
     "receivables": 5156000000,
     "totalAssets": 66730000000,
     "shares": 1558655629,
-    "marketCap": 287868108120.01,
+    "marketCap": 285904202027.47003,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 184.69,
-    "prevClose": 185.67,
-    "priceAt": "2026-12-30T20:34:35.000Z"
+    "price": 183.43,
+    "prevClose": 184.48,
+    "priceAt": "2026-12-31T20:49:31.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.53,
-      "debt": 16.52,
-      "cash": 2.32
+      "debt": 16.64,
+      "cash": 2.34
      },
      "limits": {
       "interest": 5,
@@ -6731,7 +6741,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 287868108120.01,
+     "baseValue": 285904202027.47003,
      "result": "pass"
     },
     "sp": {
@@ -6823,7 +6833,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -6849,20 +6859,20 @@
     "receivables": 664000000,
     "totalAssets": 19418000000,
     "shares": 626990133,
-    "marketCap": 22490136070.71,
+    "marketCap": 22389817649.43,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 35.87,
-    "prevClose": 36.72,
-    "priceAt": "2026-12-30T20:34:35.000Z"
+    "price": 35.71,
+    "prevClose": 35.85,
+    "priceAt": "2026-12-31T20:49:29.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 1.24,
-      "debt": 68.67,
-      "cash": 12.71
+      "debt": 68.98,
+      "cash": 12.76
      },
      "limits": {
       "interest": 5,
@@ -6875,7 +6885,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 22490136070.71,
+     "baseValue": 22389817649.43,
      "result": "fail"
     },
     "sp": {
@@ -6967,7 +6977,7 @@
    "history": [
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -6993,20 +7003,20 @@
     "receivables": 1072242000,
     "totalAssets": 39474072000,
     "shares": 253010547,
-    "marketCap": 8111518136.820001,
+    "marketCap": 8055855816.48,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 32.06,
-    "prevClose": 33.09,
-    "priceAt": "2026-12-30T20:34:56.000Z"
+    "price": 31.84,
+    "prevClose": 32.15,
+    "priceAt": "2026-12-31T20:49:50.000Z"
    },
    "interestBasis": null,
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": null,
-      "debt": 69.89,
-      "cash": 29.54
+      "debt": 70.37,
+      "cash": 29.74
      },
      "limits": {
       "interest": 5,
@@ -7019,7 +7029,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 8111518136.820001,
+     "baseValue": 8055855816.48,
      "result": "fail"
     },
     "sp": {
@@ -7122,7 +7132,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -7148,20 +7158,20 @@
     "receivables": 100449000,
     "totalAssets": 4611396000,
     "shares": 495903000,
-    "marketCap": 8579121900,
+    "marketCap": 8618794140,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 17.3,
-    "prevClose": 17.9,
-    "priceAt": "2026-12-30T20:34:54.000Z"
+    "price": 17.38,
+    "prevClose": 17.35,
+    "priceAt": "2026-12-31T20:49:53.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.78,
-      "debt": 26.06,
-      "cash": 12.83
+      "debt": 25.94,
+      "cash": 12.77
      },
      "limits": {
       "interest": 5,
@@ -7174,7 +7184,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 8579121900,
+     "baseValue": 8618794140,
      "result": "pass"
     },
     "sp": {
@@ -7276,7 +7286,7 @@
     },
     {
      "asOf": "2026-09-30",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "pass",
       "sp": "incomplete",
@@ -7302,20 +7312,20 @@
     "receivables": 2365000000,
     "totalAssets": 35106000000,
     "shares": 354000000,
-    "marketCap": 22673700000,
+    "marketCap": 22744500000,
     "avgMarketCap24": null,
     "avgMarketCap36": null,
-    "price": 64.05,
-    "prevClose": 64.55,
-    "priceAt": "2026-12-30T20:35:19.000Z"
+    "price": 64.25,
+    "prevClose": 63.76,
+    "priceAt": "2026-12-31T20:50:09.000Z"
    },
    "interestBasis": "interest",
    "methods": {
     "aaoifi": {
      "ratios": {
       "interest": 0.07,
-      "debt": 30.44,
-      "cash": 3.63
+      "debt": 30.35,
+      "cash": 3.62
      },
      "limits": {
       "interest": 5,
@@ -7328,7 +7338,7 @@
       "cash": true
      },
      "base": "marketCap",
-     "baseValue": 22673700000,
+     "baseValue": 22744500000,
      "result": "fail"
     },
     "sp": {
@@ -7430,7 +7440,7 @@
     },
     {
      "asOf": "2026-10-03",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "results": {
       "aaoifi": "fail",
       "sp": "incomplete",
@@ -7450,8 +7460,8 @@
   "DEO": "No balance sheet in SEC data"
  },
  "quality": {
-  "checkedAt": "2026-12-30T20:35:51.456Z",
-  "checkedAtNewYork": "Dec 30, 2026, 3:35 PM",
+  "checkedAt": "2026-12-31T20:50:49.596Z",
+  "checkedAtNewYork": "Dec 31, 2026, 3:50 PM",
   "universe": 56,
   "verified": 40,
   "coveragePct": 71.4,
